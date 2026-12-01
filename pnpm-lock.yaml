@@ -38,16 +38,16 @@ importers:
         version: 1.0.4(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@react-router/fs-routes':
         specifier: 7.18.4
-        version: 7.18.4(@react-router/dev@7.18.4(@react-router/serve@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(typescript@5.9.3)
+        version: 7.18.4(@react-router/dev@7.18.4(@react-router/serve@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(typescript@5.9.3)
       '@react-router/node':
         specifier: 7.18.4
-        version: 7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
+        version: 7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
       '@react-router/serve':
         specifier: 7.18.4
-        version: 7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
+        version: 7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
       '@sentry/react-router':
         specifier: 10.76.2
-        version: 10.76.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@react-router/node@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)(rollup@4.60.2)
+        version: 10.76.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@react-router/node@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)(rollup@4.60.2)
       '@vercel/blob':
         specifier: 2.3.3
         version: 2.3.3
@@ -56,7 +56,7 @@ importers:
         version: 3.4.4
       '@vercel/react-router':
         specifier: 1.2.6
-        version: 1.2.6(@react-router/dev@7.18.4(@react-router/serve@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(@react-router/node@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(isbot@5.1.39)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        version: 1.2.6(@react-router/dev@7.18.4(@react-router/serve@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(@react-router/node@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(isbot@5.1.39)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       commander:
         specifier: 12.0.0
         version: 12.0.0
@@ -98,7 +98,7 @@ importers:
         version: 2.4.1(csstype@3.2.3)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       react-router:
         specifier: 7.18.5
-        version: 7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        version: 8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       react-textarea-autosize:
         specifier: 8.5.3
         version: 8.5.3(@types/react@18.2.70)(react@18.2.0)
@@ -120,7 +120,7 @@ importers:
         version: 10.5.0
       '@react-router/dev':
         specifier: 7.18.4
-        version: 7.18.4(@react-router/serve@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
+        version: 7.18.4(@react-router/serve@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
       '@tailwindcss/typography':
         specifier: 0.5.19
         version: 0.5.19(tailwindcss@4.2.4)
@@ -1639,6 +1639,9 @@ packages:
       typescript:
         optional: true
 
+  '@remix-run/route-pattern@0.22.1':
+    resolution: {integrity: sha512-czdGJWh09Lapvcqt7Vb09KlrU2PhRJ8xQaI+AItTuD9aDJ5MAgxnS38lnys6Ll+6RJEqPiaUqTwIQhVLwFvv+w==}
+
   '@remix-run/router@1.15.3':
     resolution: {integrity: sha512-Oy8rmScVrVxWZVOpEF57ovlnhpZ8CCPlnIIumVcV9nFdiSIrus99+Lw78ekXyGvVDlIsFJbSfmSovJUhCWYV3w==}
     engines: {node: '>=14.0.0'}
@@ -2643,6 +2646,9 @@ packages:
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
+  cookie-es@3.1.1:
+    resolution: {integrity: sha512-UaXxwISYJPTr9hwQxMFYZ7kNhSXboMXP+Z3TRX6f1/NyaGPfuNUZOWP1pUEb75B2HjfklIYLVRfWiFZJyC6Npg==}
+
   cookie-signature@1.0.7:
     resolution: {integrity: sha512-NXdYc3dLr47pBkpUCHtKSwIOQXLVn8dZEuywboCOJY/osA0wFSLlSawr3KN8qXJEyX66FcONTH8EIlVuK0yyFA==}
 
@@ -2653,10 +2659,6 @@ packages:
   cookie@0.7.2:
     resolution: {integrity: sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==}
     engines: {node: '>= 0.6'}
-
-  cookie@1.1.1:
-    resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
-    engines: {node: '>=18'}
 
   cross-spawn@7.0.6:
     resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
@@ -3718,13 +3720,19 @@ packages:
     peerDependencies:
       react: '>=16.8'
 
-  react-router@7.18.5:
-    resolution: {integrity: sha512-dTgvcXDOrLPrlLHrcZAqWveiK1hMSqN+rGAJzegP8HtmNkfRxOoshGWBNX3ZJ0cZjOHkRdlUJtaIhZMLLyGyPw==}
-    engines: {node: '>=20.0.0'}
+  react-router@8.5.3:
+    resolution: {integrity: sha512-oPYDMFH4CFeJ8n2dKvKHPAByYQhEikuvUf6OruNMuxgrq2hvZn7jz0cO/IdFW//EH1a/Vcwi84v405B2Q/gxTw==}
+    engines: {node: '>=22.22.0'}
     peerDependencies:
-      react: '>=18'
-      react-dom: '>=18'
+      '@types/react': '>=19.2.0'
+      '@types/react-dom': '>=19.2.0'
+      react: '>=19.2.7'
+      react-dom: '>=19.2.7'
     peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
       react-dom:
         optional: true
 
@@ -5389,7 +5397,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 18.2.70
 
-  '@react-router/dev@7.18.4(@react-router/serve@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))':
+  '@react-router/dev@7.18.4(@react-router/serve@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))':
     dependencies:
       '@babel/core': 7.29.7
       '@babel/generator': 7.29.8
@@ -5398,7 +5406,7 @@ snapshots:
       '@babel/preset-typescript': 7.29.7(@babel/core@7.29.7)
       '@babel/traverse': 7.29.10
       '@babel/types': 7.29.8
-      '@react-router/node': 7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
+      '@react-router/node': 7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
       '@remix-run/node-fetch-server': 0.13.3
       arg: 5.0.2
       babel-dead-code-elimination: 1.0.12
@@ -5415,14 +5423,14 @@ snapshots:
       pkg-types: 2.3.3
       prettier: 3.9.10
       react-refresh: 0.14.2
-      react-router: 7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      react-router: 8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       semver: 7.8.5
       tinyglobby: 0.2.17
       valibot: 1.5.0(typescript@5.9.3)
       vite: 8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
       vite-node: 3.2.4(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(tsx@4.23.15)
     optionalDependencies:
-      '@react-router/serve': 7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
+      '@react-router/serve': 7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
       typescript: 5.9.3
     transitivePeerDependencies:
       - '@types/node'
@@ -5439,38 +5447,38 @@ snapshots:
       - tsx
       - yaml
 
-  '@react-router/express@7.18.4(express@4.22.3)(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)':
+  '@react-router/express@7.18.4(express@4.22.3)(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)':
     dependencies:
-      '@react-router/node': 7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
+      '@react-router/node': 7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
       express: 4.22.3
-      react-router: 7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      react-router: 8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
     optionalDependencies:
       typescript: 5.9.3
 
-  '@react-router/fs-routes@7.18.4(@react-router/dev@7.18.4(@react-router/serve@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(typescript@5.9.3)':
+  '@react-router/fs-routes@7.18.4(@react-router/dev@7.18.4(@react-router/serve@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(typescript@5.9.3)':
     dependencies:
-      '@react-router/dev': 7.18.4(@react-router/serve@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
+      '@react-router/dev': 7.18.4(@react-router/serve@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
       minimatch: 9.0.9
     optionalDependencies:
       typescript: 5.9.3
 
-  '@react-router/node@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)':
+  '@react-router/node@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)':
     dependencies:
       '@mjackson/node-fetch-server': 0.2.0
-      react-router: 7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      react-router: 8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
     optionalDependencies:
       typescript: 5.9.3
 
-  '@react-router/serve@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)':
+  '@react-router/serve@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)':
     dependencies:
       '@mjackson/node-fetch-server': 0.2.0
-      '@react-router/express': 7.18.4(express@4.22.3)(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
-      '@react-router/node': 7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
+      '@react-router/express': 7.18.4(express@4.22.3)(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
+      '@react-router/node': 7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
       compression: 1.8.2
       express: 4.22.3
       get-port: 5.1.1
       morgan: 1.12.1
-      react-router: 7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      react-router: 8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       source-map-support: 0.5.21
     transitivePeerDependencies:
       - supports-color
@@ -5488,6 +5496,8 @@ snapshots:
       react-router-dom: 6.22.3(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
     optionalDependencies:
       typescript: 5.9.3
+
+  '@remix-run/route-pattern@0.22.1': {}
 
   '@remix-run/router@1.15.3': {}
 
@@ -5749,11 +5759,11 @@ snapshots:
       '@sentry/conventions': 0.16.0
       '@sentry/core': 10.76.2
 
-  '@sentry/react-router@10.76.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@react-router/node@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)(rollup@4.60.2)':
+  '@sentry/react-router@10.76.2(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))(@react-router/node@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)(rollup@4.60.2)':
     dependencies:
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/instrumentation': 0.220.0(@opentelemetry/api@1.9.1)
-      '@react-router/node': 7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
+      '@react-router/node': 7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
       '@sentry/browser': 10.76.2
       '@sentry/cli': 2.58.6
       '@sentry/conventions': 0.16.0
@@ -5763,7 +5773,7 @@ snapshots:
       '@sentry/vite-plugin': 5.4.1(rollup@4.60.2)
       glob: 13.0.6
       react: 18.2.0
-      react-router: 7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      react-router: 8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
     transitivePeerDependencies:
       - '@opentelemetry/core'
       - '@opentelemetry/exporter-trace-otlp-http'
@@ -5981,10 +5991,10 @@ snapshots:
 
   '@vercel/oidc@3.2.1': {}
 
-  '@vercel/react-router@1.2.6(@react-router/dev@7.18.4(@react-router/serve@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(@react-router/node@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(isbot@5.1.39)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
+  '@vercel/react-router@1.2.6(@react-router/dev@7.18.4(@react-router/serve@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)))(@react-router/node@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(isbot@5.1.39)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
-      '@react-router/dev': 7.18.4(@react-router/serve@7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
-      '@react-router/node': 7.18.4(react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
+      '@react-router/dev': 7.18.4(@react-router/serve@7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3))(@types/node@24.12.2)(jiti@2.7.0)(lightningcss@1.33.0)(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(tsx@4.23.15)(typescript@5.9.3)(vite@8.1.6(@types/node@24.12.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
+      '@react-router/node': 7.18.4(react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(typescript@5.9.3)
       '@vercel/static-config': 3.2.0
       isbot: 5.1.39
       react: 18.2.0
@@ -6393,13 +6403,13 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
+  cookie-es@3.1.1: {}
+
   cookie-signature@1.0.7: {}
 
   cookie@0.6.0: {}
 
   cookie@0.7.2: {}
-
-  cookie@1.1.1: {}
 
   cross-spawn@7.0.6:
     dependencies:
@@ -7376,12 +7386,14 @@ snapshots:
       '@remix-run/router': 1.15.3
       react: 18.2.0
 
-  react-router@7.18.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0):
+  react-router@8.5.3(@types/react-dom@18.2.22)(@types/react@18.2.70)(react-dom@18.2.0(react@18.2.0))(react@18.2.0):
     dependencies:
-      cookie: 1.1.1
+      '@remix-run/route-pattern': 0.22.1
+      cookie-es: 3.1.1
       react: 18.2.0
-      set-cookie-parser: 2.7.3
     optionalDependencies:
+      '@types/react': 18.2.70
+      '@types/react-dom': 18.2.22
       react-dom: 18.2.0(react@18.2.0)
 
   react-textarea-autosize@8.5.3(@types/react@18.2.70)(react@18.2.0):
