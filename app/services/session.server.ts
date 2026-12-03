@@ -64,7 +64,7 @@ export function getSafeRedirect(value: string | null) {
   if (!value?.startsWith("/") || value.startsWith("//")) return "/";
   const origin = "https://localhost";
   const url = URL.parse(value, origin);
-  return url?.origin === origin && !url.pathname.startsWith("//")
-    ? url.pathname + url.search + url.hash
-    : "/";
+  if (url?.origin !== origin || url.pathname.startsWith("//")) return "/";
+  const destination = url.pathname + url.search + url.hash;
+  return encodeURIComponent(destination).length <= 2048 ? destination : "/";
 }

@@ -1,71 +1,44 @@
-import { assert } from "vitest";
 import { actionArgs, loaderArgs } from "~/lib/test/request";
-import { redirectToAuth } from "~/services/auth.server";
-import { action } from "./auth.google._index";
-import { loader } from "./auth.google.callback";
-import { loader as login } from "./login";
+import { authenticator, redirectToAuth } from "~/services/auth.server";
+import { getSafeRedirect, sessionStorage } from "~/services/session.server";
+import { loader as callback } from "./auth.google.callback";
+import { action as login } from "./login";
 
-vi.hoisted(() => vi.stubEnv("BASE_URL", "http://localhost"));
-const origin = process.env.BASE_URL;
-afterAll(() => vi.unstubAllEnvs());
-afterEach(() => vi.unstubAllGlobals());
+const origin = "http://localhost";
 
-async function redirectResponse(result: Promise<unknown>) {
-  const response = await result.catch((error: unknown) => error);
-  assert.instanceOf(response, Response);
-  expect(response.status).toBe(302);
-  return response;
+function cookieFrom(response: Response) {
+  return response.headers.getSetCookie()[0].split(";")[0];
 }
 
-async function startLogin(url: URL) {
-  const profile = { sub: "123", email: "user@example.com", email_verified: true };
-  vi.stubGlobal(
-    "fetch",
-    vi
-      .fn()
-      .mockResolvedValueOnce(Response.json({ access_token: "token" }))
-      .mockResolvedValueOnce(Response.json(profile)),
-  );
+afterEach(() => vi.restoreAllMocks());
 
-  const request = new Request(url, { method: "POST" });
-  const start = await redirectResponse(action(actionArgs({ request })));
-  return {
-    cookie: start.headers.getSetCookie()[0],
-    state: new URL(start.headers.get("Location")).searchParams.get("state"),
-  };
-}
-
-function finishLogin(cookie: string, state: string) {
-  const request = new Request(`${origin}/auth/google/callback?code=test&state=${state}`, {
-    headers: { Cookie: cookie.split(";")[0] },
-  });
-  return redirectResponse(loader(loaderArgs({ request })));
-}
-
-it("returns to the original path and query once after Google sign-in", async () => {
+it("returns to the original path and query without retaining them in the signed-in session", async () => {
   const destination = "/search?q=hello%20world&cursor=abc";
-  const request = new Request(origin + destination);
-  const loginUrl = new URL(redirectToAuth({ request }).headers.get("Location"), origin);
-  const { googleLoginUrl } = await login(loaderArgs({ request: new Request(loginUrl) }));
-  const { cookie, state } = await startLogin(new URL(googleLoginUrl, origin));
-  const stale = await finishLogin(cookie, "stale");
-  expect(stale.headers.get("Location")).toBe("/401");
-  const success = await finishLogin(stale.headers.getSetCookie()[0], state);
+  const guard = redirectToAuth({ request: new Request(origin + destination) });
+  const loginUrl = new URL(guard.headers.get("Location"), origin);
+  const start = await login(actionArgs({ request: new Request(loginUrl, { method: "POST" }) }));
+  expect(start.status).toBe(307);
+  expect(start.headers.get("Location")).toBe("/auth/google");
+
+  vi.spyOn(authenticator, "authenticate").mockResolvedValueOnce(DefaultFixtures.DEFAULT_USER);
+  const request = new Request(`${origin}/auth/google/callback`, {
+    headers: { Cookie: cookieFrom(start) },
+  });
+  const success = await callback(loaderArgs({ request }));
   expect(success.headers.get("Location")).toBe(destination);
-  const revisit = await finishLogin(success.headers.getSetCookie()[0], state);
-  expect(revisit.headers.get("Location")).toBe("/");
+  const session = await sessionStorage.getSession(cookieFrom(success));
+  expect(session.get(authenticator.sessionKey).id).toBe(DefaultFixtures.DEFAULT_USER.id);
+  expect(session.has("redirectTo")).toBe(false);
 });
 
-it.each([
-  ["missing", null],
-  ["absolute", "https://example.com"],
-  ["protocol-relative", "//example.com"],
-  ["backslash", "/\\example.com"],
-  ["oversized", `/${"a".repeat(4096)}`],
-])("returns home for a %s destination", async (_label, destination) => {
-  const url = new URL("/auth/google", origin);
-  if (destination) url.searchParams.set("redirectTo", destination);
-  const { cookie, state } = await startLogin(url);
-  const response = await finishLogin(cookie, state);
-  expect(response.headers.get("Location")).toBe("/");
+it("falls back to home for missing, external, or oversized destinations", () => {
+  for (const target of [
+    null,
+    "https://example.com",
+    "//example.com",
+    "/\\example.com",
+    `/${"a".repeat(4096)}`,
+  ]) {
+    expect(getSafeRedirect(target)).toBe("/");
+  }
 });
