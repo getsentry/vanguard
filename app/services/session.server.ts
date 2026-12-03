@@ -61,6 +61,10 @@ export async function logout(request: Request) {
 }
 
 export function getSafeRedirect(value: string | null) {
-  if (!value || value?.indexOf("/") !== 0 || value?.indexOf("//") === 0) return "/";
-  return value;
+  if (!value?.startsWith("/") || value.startsWith("//")) return "/";
+  const origin = "https://localhost";
+  const url = URL.parse(value, origin);
+  return url?.origin === origin && !url.pathname.startsWith("//")
+    ? url.pathname + url.search + url.hash
+    : "/";
 }

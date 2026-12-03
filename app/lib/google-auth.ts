@@ -24,9 +24,13 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-import type { StrategyVerifyCallback } from "remix-auth";
+import type { SessionStorage } from "react-router";
+import type { AuthenticateOptions, StrategyVerifyCallback } from "remix-auth";
 import type { OAuth2Profile, OAuth2StrategyVerifyParams } from "remix-auth-oauth2";
 import { OAuth2Strategy } from "remix-auth-oauth2";
+import { getSafeRedirect } from "~/services/session.server";
+
+const MAX_ENCODED_REDIRECT_LENGTH = 2048;
 
 export type GoogleStrategyOptions = {
   clientID: string;
@@ -118,6 +122,29 @@ export class GoogleStrategy<User> extends OAuth2Strategy<User, GoogleProfile, Go
     this.includeGrantedScopes = includeGrantedScopes ?? false;
     this.prompt = prompt;
     this.hd = hd;
+  }
+
+  override async authenticate(
+    request: Request,
+    storage: SessionStorage,
+    { successRedirect, ...options }: AuthenticateOptions,
+  ) {
+    const session = await storage.getSession(request.headers.get("Cookie"));
+    if (request.method === "POST") {
+      const redirectTo = new URL(request.url).searchParams.get("redirectTo") ?? "/";
+      session.flash(
+        "redirectTo",
+        encodeURIComponent(redirectTo).length <= MAX_ENCODED_REDIRECT_LENGTH ? redirectTo : "/",
+      );
+    }
+
+    const requestStorage = { ...storage, getSession: async () => session };
+    const user = await super.authenticate(request, requestStorage, options);
+    if (!successRedirect) return user;
+    return this.success(user, request, requestStorage, {
+      ...options,
+      successRedirect: getSafeRedirect(session.get("redirectTo") ?? successRedirect),
+    });
   }
 
   protected authorizationParams(): URLSearchParams {
