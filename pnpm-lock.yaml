@@ -78,6 +78,9 @@ importers:
       marked:
         specifier: 4.3.0
         version: 4.3.0
+      marked-footnote:
+        specifier: 1.4.0
+        version: 1.4.0(marked@4.3.0)
       nodemailer:
         specifier: 10.1.4
         version: 10.1.4
@@ -3337,6 +3340,11 @@ packages:
 
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
+
+  marked-footnote@1.4.0:
+    resolution: {integrity: sha512-fZTxAhI1TcLEs5UOjCfYfTHpyKGaWQevbxaGTEA68B51l7i87SctPFtHETYqPkEN0ka5opvy4Dy1l/yXVC+hmg==}
+    peerDependencies:
+      marked: '>=7.0.0'
 
   marked@4.3.0:
     resolution: {integrity: sha512-PRsaiG84bK+AMvxziE/lCFss8juXjNaWzVbN5tXAm4XjeaS9NAHhop+PjQxz2A9h8Q4M/xGmzP8vqNwy6JeK0A==}
@@ -7039,6 +7047,10 @@ snapshots:
   magic-string@1.4.5:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  marked-footnote@1.4.0(marked@4.3.0):
+    dependencies:
+      marked: 4.3.0
 
   marked@4.3.0: {}
 

@@ -1,10 +1,11 @@
-import { marked } from "marked";
+import { marked } from "../lib/marked";
 import DOMPurify from "isomorphic-dompurify";
 const { sanitize } = DOMPurify;
 import prismjs from "prismjs";
 import { default as summarizeFn } from "../lib/summarize";
 import { error as logError } from "../lib/logging";
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router";
 
 import "../styles/prism.css";
 
@@ -204,14 +205,30 @@ export default function Markdown({
     alt: string;
   } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
 
-  // Add click listeners to images after component mounts
+  // Add click listeners to images and in-page links after component mounts
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    const handleImageClick = (event: Event) => {
+    const handleClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
+
+      // In-page links, such as footnote refs and back-references. A native
+      // hash change reaches <ScrollRestoration> as a POP navigation that
+      // shares one key with every other native hash change, so from the
+      // second jump on it restores the old scroll offset instead of scrolling
+      // to the anchor. A router navigation gets its own key and scrolls to
+      // the element with that id.
+      const link = target.closest<HTMLAnchorElement>('a[href^="#"]');
+      const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+      if (link && event.button === 0 && !modified) {
+        event.preventDefault();
+        navigate(link.hash);
+        return;
+      }
+
       if (target instanceof HTMLImageElement && target.classList.contains("markdown-image")) {
         // Read from the DOMPurify-sanitized attributes the browser parsed off
         // the <img> itself — never from custom data-* (which DOMPurify does
@@ -224,12 +241,12 @@ export default function Markdown({
       }
     };
 
-    container.addEventListener("click", handleImageClick);
+    container.addEventListener("click", handleClick);
 
     return () => {
-      container.removeEventListener("click", handleImageClick);
+      container.removeEventListener("click", handleClick);
     };
-  }, [content]); // Re-run when content changes
+  }, [content, navigate]); // Re-run when content changes
 
   const html = sanitize(summarize ? summarizeFn(content) : parseMarkdown(content));
 

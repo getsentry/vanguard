@@ -270,6 +270,27 @@ figcaption {
   @apply select-none;
 }
 
+/* GFM footnotes (see lib/marked.ts). Markup matches GitHub's: superscript
+ * refs with `data-footnote-ref`, and a trailing `section.footnotes` with a
+ * screen-reader-only heading and `data-footnote-backref` links. */
+.prose [data-footnote-ref],
+.prose [data-footnote-backref] {
+  @apply no-underline;
+}
+
+.prose .footnotes {
+  @apply mt-12 border-t border-border-light dark:border-border-dark text-sm text-muted-light dark:text-muted-dark;
+}
+
+.prose .footnotes > h2 {
+  @apply sr-only;
+}
+
+.prose [data-footnote-ref],
+.prose .footnotes li {
+  scroll-margin-top: 6rem;
+}
+
 /* Code block improvements for better readability */
 .code-block {
   /* Background color is copied from prism-sentry/index.css */

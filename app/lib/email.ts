@@ -1,5 +1,5 @@
 import { error } from "./logging";
-import { marked } from "marked";
+import { marked } from "./marked";
 import { createTransport } from "nodemailer";
 import type { Transporter } from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
