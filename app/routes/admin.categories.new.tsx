@@ -15,6 +15,14 @@ import HelpText from "~/components/help-text";
 import { isEmoji } from "~/lib/emoji";
 
 const DEFAULT_EMOJIS = ["❤️"];
+const DEFAULT_COLOR = "#6C5FC7";
+
+function slugify(name: string) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
 export async function loader({ request }: LoaderFunctionArgs) {
   await requireAdmin(request);
@@ -98,6 +106,8 @@ export default function Index() {
   const actionData = useActionData() as { errors?: Record<string, any> } | undefined;
   const errors = actionData?.errors;
   const [currentEmojiList, setCurrentEmojiList] = useState(DEFAULT_EMOJIS);
+  const [slug, setSlug] = useState("");
+  const [slugEdited, setSlugEdited] = useState(false);
 
   return (
     <Form
@@ -121,6 +131,9 @@ export default function Index() {
             required
             placeholder="e.g. Shipped"
             autoFocus
+            onChange={(e) => {
+              if (!slugEdited) setSlug(slugify(e.target.value));
+            }}
             aria-invalid={errors?.name ? true : undefined}
             aria-errormessage={errors?.name ? "name-error" : undefined}
           />
@@ -139,6 +152,11 @@ export default function Index() {
             name="slug"
             required
             placeholder="e.g. shipped"
+            value={slug}
+            onChange={(e) => {
+              setSlug(e.target.value);
+              setSlugEdited(true);
+            }}
             aria-invalid={errors?.slug ? true : undefined}
             aria-errormessage={errors?.slug ? "slug-error" : undefined}
           />
@@ -164,11 +182,12 @@ export default function Index() {
         <label>
           <span>Color</span>
           <input
-            type="text"
+            type="color"
+            className="h-10 w-20 cursor-pointer"
+            style={{ padding: 4 }}
             name="colorHex"
             required
-            placeholder="e.g. #000000"
-            defaultValue="#000000"
+            defaultValue={DEFAULT_COLOR}
             aria-invalid={errors?.colorHex ? true : undefined}
             aria-errormessage={errors?.colorHex ? "colorHex-error" : undefined}
           />
@@ -185,6 +204,10 @@ export default function Index() {
           <input type="checkbox" name="restricted" />
           Restrict posting to this category
         </label>
+        <HelpText>
+          Only people allowed to post in restricted categories can post here. Admins set that on
+          each person&apos;s profile. Everyone can still read the posts.
+        </HelpText>
       </div>
 
       <div>

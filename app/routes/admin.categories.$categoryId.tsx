@@ -255,10 +255,11 @@ export default function Index() {
         <label className="field-required">
           <span>Color</span>
           <input
-            type="text"
+            type="color"
+            className="h-10 w-20 cursor-pointer"
+            style={{ padding: 4 }}
             name="colorHex"
             required
-            placeholder="e.g. #000000"
             defaultValue={category.colorHex || "#000000"}
             aria-invalid={errors?.colorHex ? true : undefined}
             aria-errormessage={errors?.colorHex ? "colorHex-error" : undefined}
@@ -276,6 +277,10 @@ export default function Index() {
           <input type="checkbox" name="restricted" defaultChecked={category.restricted} />
           Restrict posting to this category
         </label>
+        <HelpText>
+          Only people allowed to post in restricted categories can post here. Admins set that on
+          each person&apos;s profile. Everyone can still read the posts.
+        </HelpText>
       </div>
 
       <div>
