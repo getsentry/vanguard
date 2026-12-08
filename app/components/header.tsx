@@ -13,21 +13,26 @@ export default function Header({
   handleSidebar?: () => void;
 }) {
   return (
-    <div className="flex relative py-12 xl:py-18 justify-between items-center pr-20 xl:pr-0">
-      <div>
-        <Link to="/">
-          <Logo height={32} className="text-primary-light dark:text-primary-dark" />
-        </Link>
-      </div>
+    <div className="flex py-12 xl:py-18 gap-3 items-center">
+      {/* The logo shrinks first so the header fits on narrow phones. */}
+      <Link to="/" className="block flex-1 min-w-0">
+        <Logo className="block w-full max-w-[185px] h-auto text-primary-light dark:text-primary-dark" />
+      </Link>
       {!!user && (
-        <div>
-          <Button as={Link} to="/new-post" mode="primary" size="sm">
-            + New Post
-          </Button>
-        </div>
+        <Button as={Link} to="/new-post" mode="primary" size="sm" className="shrink-0">
+          + New Post
+        </Button>
       )}
       {!!handleSidebar && (
-        <IconHamburger height={32} onClick={() => handleSidebar()} showSidebar={showSidebar} />
+        <button
+          type="button"
+          className="relative z-[1000] -mr-1.5 flex size-11 shrink-0 items-center justify-center xl:hidden"
+          aria-label={showSidebar ? "Close menu" : "Open menu"}
+          aria-expanded={showSidebar}
+          onClick={handleSidebar}
+        >
+          <IconHamburger height={32} showSidebar={showSidebar} />
+        </button>
       )}
     </div>
   );

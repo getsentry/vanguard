@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import InterStyles from "@fontsource/inter/index.css?url";
 import type { LinksFunction, LoaderFunction } from "react-router";
-import { Form, Outlet, useLoaderData, useRouteError } from "react-router";
+import { Form, Outlet, useLoaderData, useLocation, useRouteError } from "react-router";
 import prismCss from "./styles/prism.css?url";
 import { setUser } from "@sentry/react-router";
 import { Toaster } from "react-hot-toast";
@@ -91,6 +91,13 @@ function App() {
   const { user, categoryList, recentPostList, previewAutoLogin } = useLoaderData<LoaderData>();
 
   const [showSidebar, setShowSidebar] = useState(false);
+  const location = useLocation();
+
+  // On phones the menu covers the whole page, so close it once a link in it
+  // (or the search box) takes you somewhere.
+  useEffect(() => {
+    setShowSidebar(false);
+  }, [location.key]);
 
   if (user) {
     setUser({
