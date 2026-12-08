@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { PlusIcon } from "@radix-ui/react-icons";
 import Logo from "~/icons/Logo";
 import IconHamburger from "~/icons/IconHamburger";
 import Button from "./button";
@@ -19,8 +20,17 @@ export default function Header({
         <Logo className="block w-full max-w-[185px] h-auto text-primary-light dark:text-primary-dark" />
       </Link>
       {!!user && (
-        <Button as={Link} to="/new-post" mode="primary" size="sm" className="shrink-0">
-          + New Post
+        // Just a "+" on phones, to leave room for the logo and menu.
+        <Button
+          as={Link}
+          to="/new-post"
+          mode="primary"
+          size="sm"
+          aria-label="New Post"
+          className="shrink-0 size-11 justify-center sm:w-auto sm:h-auto"
+        >
+          <PlusIcon className="sm:hidden" width={18} height={18} aria-hidden />
+          <span className="hidden sm:inline">+ New Post</span>
         </Button>
       )}
       {!!handleSidebar && (
