@@ -282,14 +282,31 @@ export default function PostForm({
             )
           ) : (
             <>
-              <div className="self-center text-left">
+              <div className="self-center text-left hidden sm:block">
                 <HelpText>
-                  Only people with the link can see a draft. You can publish it after saving.
+                  Announcing also sends the post to this category&apos;s Slack channel and email
+                  list, if it has them.
                 </HelpText>
               </div>
-              <Button type="submit" mode="primary" name="published" value="false">
+              <Button type="submit" name="published" value="false">
                 Save Draft
               </Button>
+              <ButtonDropdown
+                type="submit"
+                mode="primary"
+                name="published"
+                value="announce"
+                label="Publish & Announce"
+              >
+                <ButtonDropdownItem type="submit" name="published" value="announce">
+                  Publish & Announce
+                  <HelpText>Send to Slack and email.</HelpText>
+                </ButtonDropdownItem>
+                <ButtonDropdownItem type="submit" name="published" value="true">
+                  Publish Silently
+                  <HelpText>Don&apos;t send announcements.</HelpText>
+                </ButtonDropdownItem>
+              </ButtonDropdown>
             </>
           )}
           {canDelete && (
