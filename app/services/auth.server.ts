@@ -158,7 +158,7 @@ export async function requireAdmin(request: Request): Promise<PublicCurrentUser>
 export function redirectToAuth({ request }: { request: Request }) {
   const location = new URL(request.url);
 
-  const redirectTo = location.pathname;
+  const redirectTo = location.pathname + location.search;
 
   return redirect(`/login?redirectTo=${encodeURIComponent(redirectTo)}`);
 }

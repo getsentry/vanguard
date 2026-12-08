@@ -60,7 +60,15 @@ export async function logout(request: Request) {
   });
 }
 
+// Keeps a stored destination well under the 4KB cookie limit.
+const MAX_REDIRECT_LENGTH = 2048;
+
 export function getSafeRedirect(value: string | null) {
-  if (!value || value?.indexOf("/") !== 0 || value?.indexOf("//") === 0) return "/";
-  return value;
+  if (!value?.startsWith("/") || value.length > MAX_REDIRECT_LENGTH) return "/";
+  // Resolve against a dummy origin so tricks like "//evil.com", "/\evil.com",
+  // or "/.//evil.com" can't send the user to another site.
+  const origin = "http://localhost";
+  const url = new URL(value, origin);
+  if (url.origin !== origin || url.pathname.startsWith("//")) return "/";
+  return url.pathname + url.search;
 }
