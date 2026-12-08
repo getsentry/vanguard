@@ -4,6 +4,7 @@ import { ResetIcon } from "@radix-ui/react-icons";
 import Block from "~/components/block";
 import Avatar from "./avatar";
 import Button from "./button";
+import HelpText from "./help-text";
 import CommentForm from "./comment-form";
 import Markdown from "./markdown";
 import Middot from "./middot";
@@ -51,23 +52,30 @@ const SubscribeButton = ({ postId, initialValue }) => {
   const label = value ? "Unsubscribe" : "Subscribe";
 
   return (
-    <Button
-      size="sm"
-      onClick={async () => {
-        setLoading(true);
-        try {
-          const active = await toggleSubscription(postId, !value);
-          if (active !== undefined) {
-            setValue(active);
+    <>
+      <Button
+        size="sm"
+        onClick={async () => {
+          setLoading(true);
+          try {
+            const active = await toggleSubscription(postId, !value);
+            if (active !== undefined) {
+              setValue(active);
+            }
+          } finally {
+            setLoading(false);
           }
-        } finally {
-          setLoading(false);
-        }
-      }}
-      disabled={loading}
-    >
-      {loading ? "..." : label}
-    </Button>
+        }}
+        disabled={loading}
+      >
+        {loading ? "..." : label}
+      </Button>
+      <HelpText>
+        {value
+          ? "You'll get an email when someone comments here."
+          : "Subscribe to get an email when someone comments here."}
+      </HelpText>
+    </>
   );
 };
 
@@ -110,7 +118,9 @@ const Comment = ({
             <div className="flex-1 text-right">
               {!comment.parentId && (
                 <Button size="xs" baseStyle="link" onClick={() => onReplyTo(comment)}>
-                  <ResetIcon />
+                  <span className="inline-flex items-center gap-1">
+                    <ResetIcon /> Reply
+                  </span>
                 </Button>
               )}
             </div>

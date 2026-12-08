@@ -29,6 +29,7 @@ export default function CategoryTag({
       className="category-tag print:hidden"
       {...props}
       to={`/c/${category.slug}`}
+      title={category.name}
       style={categoryTagStyles(category.colorHex)}
     >
       <CategoryIcon category={category} height={20} />

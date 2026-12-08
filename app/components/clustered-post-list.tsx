@@ -3,7 +3,7 @@ import PostLink from "./post-link";
 import CategoryTag from "./category-tag";
 import Middot from "./middot";
 import IconCollapsedPost from "~/icons/IconCollapsedPost";
-import { ChatBubbleIcon, HeartIcon } from "@radix-ui/react-icons";
+import { ChatBubbleIcon, FaceIcon } from "@radix-ui/react-icons";
 import TimeSince from "./timeSince";
 import type { Category } from "~/models/category.server";
 import type { PostQueryType as Post } from "~/models/post.server";
@@ -51,12 +51,12 @@ export default function ClusteredPostList({
                   </div>
                   <NewBadge publishedAt={post.publishedAt} />
                   <Middot />
-                  <div className="flex items-center gap-2">
-                    <HeartIcon /> {totalReactions.toLocaleString()}
+                  <div className="flex items-center gap-2" title="Reactions">
+                    <FaceIcon aria-label="Reactions" /> {totalReactions.toLocaleString()}
                   </div>
                   <Middot />
-                  <div className="flex items-center gap-2">
-                    <ChatBubbleIcon /> {totalComments.toLocaleString()}
+                  <div className="flex items-center gap-2" title="Comments">
+                    <ChatBubbleIcon aria-label="Comments" /> {totalComments.toLocaleString()}
                   </div>
                 </div>
                 <div>
