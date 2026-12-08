@@ -3,18 +3,24 @@ import { Form, redirect } from "react-router";
 
 import Button from "~/components/button";
 import Link from "~/components/link";
-import { previewAutoLoginEnabled } from "~/services/preview-auto-login.server";
+import { authenticator, getUser } from "~/services/auth.server";
 import { getSafeRedirect, getSession, sessionStorage } from "~/services/session.server";
 
 function getRedirectTo(request: Request) {
   return getSafeRedirect(new URL(request.url).searchParams.get("redirectTo"));
 }
 
-export function loader({ request }: LoaderFunctionArgs) {
-  // On Vercel Preview deploys with PREVIEW_AUTO_LOGIN=1, auth is bypassed and
-  // the user is already "signed in" as the seeded Preview User — skip the
-  // login page entirely.
-  if (previewAutoLoginEnabled) throw redirect(getRedirectTo(request));
+// Someone who is already signed in (including the preview auto-login user)
+// has nothing to do here. getUser also checks that the user still exists, so
+// a stale session doesn't bounce between this page and the one that sent it.
+async function redirectIfSignedIn(request: Request) {
+  if (await getUser(request)) {
+    throw redirect(getRedirectTo(request));
+  }
+}
+
+export async function loader({ request }: LoaderFunctionArgs) {
+  await redirectIfSignedIn(request);
   return null;
 }
 
@@ -22,7 +28,13 @@ export function loader({ request }: LoaderFunctionArgs) {
 // the POST, and the OAuth strategy saves this session (with redirectTo in it)
 // when it stores its state, so the callback can read it back.
 export async function action({ request }: ActionFunctionArgs) {
+  // Covers a login page that was opened before signing in from another tab.
+  await redirectIfSignedIn(request);
   const session = await getSession(request);
+  // Drop a stale user, if any. The Google strategy returns a user it finds in
+  // the session instead of signing in again, so the click would do nothing.
+  session.unset(authenticator.sessionKey);
+  session.unset(authenticator.sessionStrategyKey);
   session.set("redirectTo", getRedirectTo(request));
   return redirect("/auth/google", {
     status: 307,
