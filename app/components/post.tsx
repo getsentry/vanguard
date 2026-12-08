@@ -42,7 +42,7 @@ export default function Post({
   return (
     <div className="post">
       <CategoryTag category={post.category} />
-      <h1 className="font-serif break-words text-4xl mb-6">
+      <h1 className="font-serif break-words text-3xl sm:text-4xl mb-6">
         <PostLink post={post} morphTitle>
           {post.title}
         </PostLink>
