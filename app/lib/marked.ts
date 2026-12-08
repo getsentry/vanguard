@@ -1,4 +1,4 @@
-import { marked } from "marked";
+import { marked as base } from "marked";
 import markedFootnote from "marked-footnote";
 
 // `marked` is a process-wide singleton, so every caller that renders post
@@ -13,6 +13,10 @@ import markedFootnote from "marked-footnote";
 //
 // The back-reference label is fixed (no `{0}`) so the raw footnote label never
 // lands inside an attribute: email and RSS output are not DOMPurify-sanitized.
-marked.use(markedFootnote({ backRefLabel: "Back to content" }));
+base.use(markedFootnote({ backRefLabel: "Back to content" }));
 
-export { marked };
+// Export a local binding, not `export { marked }`. With `"sideEffects": false`
+// in package.json, the production bundle resolves a re-export straight to the
+// `marked` package and drops this module, `use()` call included.
+// `marked.test.ts` builds a bundle to cover it.
+export const marked = base;
