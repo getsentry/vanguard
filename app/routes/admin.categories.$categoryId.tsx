@@ -321,6 +321,10 @@ export default function Index() {
       </div>
 
       <h2>Post Notifications</h2>
+      <HelpText>
+        When a post here is published with announcements, it&apos;s sent to this Slack channel and
+        email address.
+      </HelpText>
 
       <div>
         <label>

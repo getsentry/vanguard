@@ -9,6 +9,7 @@ import { getFeedList } from "~/models/feed.server";
 import PageHeader from "~/components/page-header";
 import Button from "~/components/button";
 import Link from "~/components/link";
+import HelpText from "~/components/help-text";
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const user = await requireAdmin(request);
@@ -28,6 +29,12 @@ export default function Index() {
           New Feed
         </Button>
       </PageHeader>
+      <div className="-mt-8 mb-8">
+        <HelpText>
+          A feed sends published posts to another site, like a public blog, through an RSS URL and
+          an optional webhook.
+        </HelpText>
+      </div>
       <Paginated
         data={feedListPaginated}
         render={(result) => {

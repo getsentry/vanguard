@@ -27,6 +27,7 @@ export async function action({ request }: ActionFunctionArgs) {
   const formData = await request.formData();
   const name = formData.get("name");
   const slug = formData.get("slug");
+  const description = formData.get("description");
   const colorHex = formData.get("colorHex");
   const restricted = !!formData.get("restricted");
   const allowComments = !!formData.get("allowComments");
@@ -71,6 +72,7 @@ export async function action({ request }: ActionFunctionArgs) {
       .values({
         name,
         slug,
+        description: typeof description === "string" && description ? description : null,
         colorHex,
         restricted,
         allowComments,
@@ -149,6 +151,17 @@ export default function Index() {
       </div>
       <div>
         <label>
+          <span>Description</span>
+          <input
+            type="text"
+            name="description"
+            placeholder="e.g. Clever and quirky updates about things we've delivered."
+          />
+        </label>
+        <HelpText>Shown at the top of the category page.</HelpText>
+      </div>
+      <div>
+        <label>
           <span>Color</span>
           <input
             type="text"
@@ -218,6 +231,10 @@ export default function Index() {
       </div>
 
       <h2>Post Notifications</h2>
+      <HelpText>
+        When a post here is published with announcements, it&apos;s sent to this Slack channel and
+        email address.
+      </HelpText>
 
       <div>
         <label>

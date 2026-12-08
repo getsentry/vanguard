@@ -8,6 +8,7 @@ import { getCategory } from "~/models/category.server";
 import { paginate } from "~/lib/paginator";
 import Paginated from "~/components/paginated";
 import Post from "~/components/post";
+import PageHeader from "~/components/page-header";
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
   invariant(params.categorySlug, "categorySlug not found");
@@ -31,18 +32,22 @@ export async function loader({ request, params }: LoaderFunctionArgs) {
 }
 
 export default function Index() {
-  const { postListPaginated } = useLoaderData<typeof loader>();
+  const { category, postListPaginated } = useLoaderData<typeof loader>();
 
   return (
-    <Paginated
-      data={postListPaginated}
-      render={(result) => {
-        return result.length === 0 ? (
-          <p>No posts yet.</p>
-        ) : (
-          result.map((post) => <Post post={post} key={post.id} summary />)
-        );
-      }}
-    />
+    <>
+      <PageHeader title={category.name} />
+      {category.description && <p className="-mt-8 mb-12">{category.description}</p>}
+      <Paginated
+        data={postListPaginated}
+        render={(result) => {
+          return result.length === 0 ? (
+            <p>No posts yet.</p>
+          ) : (
+            result.map((post) => <Post post={post} key={post.id} summary />)
+          );
+        }}
+      />
+    </>
   );
 }
