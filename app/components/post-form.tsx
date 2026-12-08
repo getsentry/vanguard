@@ -282,7 +282,7 @@ export default function PostForm({
             )
           ) : (
             <>
-              <div className="self-center text-left">
+              <div className="self-center text-left hidden sm:block">
                 <HelpText>
                   Announcing also sends the post to this category&apos;s Slack channel and email
                   list, if it has them.
