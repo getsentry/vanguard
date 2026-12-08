@@ -18,8 +18,12 @@ function getPreviousVisit(): number | null {
 /** Record that the home feed was opened now. */
 export function useRecordFeedVisit() {
   useEffect(() => {
-    getPreviousVisit();
-    window.localStorage.setItem(STORAGE_KEY, String(Date.now()));
+    const now = Date.now();
+    // On a first-ever visit there is nothing to compare against yet. Compare
+    // against this visit from now on, so posts published later in the same
+    // session still get marked when you come back to the feed.
+    if (getPreviousVisit() === null) previousVisit = now;
+    window.localStorage.setItem(STORAGE_KEY, String(now));
   }, []);
 }
 
