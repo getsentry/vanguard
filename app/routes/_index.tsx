@@ -6,6 +6,7 @@ import { getPostList } from "~/models/post.server";
 import type { PostQueryType } from "~/models/post.server";
 import Post from "~/components/post";
 import { paginate } from "~/lib/paginator";
+import { useRecordFeedVisit } from "~/lib/feed-visit";
 import Paginated from "~/components/paginated";
 import ClusteredPostList from "~/components/clustered-post-list";
 import { getReactionsForPosts } from "~/models/post-reactions.server";
@@ -106,6 +107,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
 }
 
 export default function Index() {
+  useRecordFeedVisit();
   const { postListPaginated, reactions, commentCounts } = useLoaderData<typeof loader>();
 
   return (

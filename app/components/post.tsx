@@ -10,6 +10,7 @@ import { Fragment } from "react";
 import { ChatBubbleIcon, HeartIcon } from "@radix-ui/react-icons";
 import TimeSince from "./timeSince";
 import DraftNote from "./draft-note";
+import NewBadge from "./new-badge";
 import Link from "./link";
 import SendTestEmailButton from "./send-test-email-button";
 import { getDisplayName } from "~/lib/user";
@@ -49,8 +50,9 @@ export default function Post({
       <div className="flex font-mono gap-5 mb-6">
         <Avatar user={post.author} />
         <div className="flex flex-1 flex-col justify-between">
-          <div className="font-medium">
+          <div className="font-medium flex items-center gap-2">
             <Link to={`/u/${post.author.email}`}>{getDisplayName(post.author)}</Link>
+            {summary && <NewBadge publishedAt={post.publishedAt} />}
           </div>
           <div className="text-muted-light dark:text-muted-dark flex">
             <div>

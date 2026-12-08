@@ -8,6 +8,7 @@ import TimeSince from "./timeSince";
 import type { Category } from "~/models/category.server";
 import type { PostQueryType as Post } from "~/models/post.server";
 import Link from "./link";
+import NewBadge from "./new-badge";
 import { getDisplayName } from "~/lib/user";
 
 export default function ClusteredPostList({
@@ -48,6 +49,7 @@ export default function ClusteredPostList({
                   <div>
                     <TimeSince date={post.publishedAt || post.createdAt} />
                   </div>
+                  <NewBadge publishedAt={post.publishedAt} />
                   <Middot />
                   <div className="flex items-center gap-2">
                     <HeartIcon /> {totalReactions.toLocaleString()}
