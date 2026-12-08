@@ -153,7 +153,7 @@ function App() {
           {categoryList && categoryList.length > 0 && (
             <SidebarSection>
               <h6 className="font-semibold text-sm uppercase mb-4 text-muted-light dark:text-muted-dark">
-                Divisions
+                Categories
               </h6>
               <CategoryTags>
                 {categoryList.map((category: any) => (

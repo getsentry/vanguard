@@ -10,6 +10,7 @@ import { Fragment } from "react";
 import { ChatBubbleIcon, HeartIcon } from "@radix-ui/react-icons";
 import TimeSince from "./timeSince";
 import DraftNote from "./draft-note";
+import NewBadge from "./new-badge";
 import Link from "./link";
 import SendTestEmailButton from "./send-test-email-button";
 import { getDisplayName } from "~/lib/user";
@@ -56,6 +57,11 @@ export default function Post({
             <div>
               <TimeSince date={post.publishedAt || post.createdAt} />
             </div>
+            {summary && (
+              <div className="ml-2 flex items-center">
+                <NewBadge publishedAt={post.publishedAt} />
+              </div>
+            )}
             {summary && totalComments !== undefined && (
               <>
                 <Middot />
