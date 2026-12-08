@@ -147,6 +147,14 @@ function App() {
                   <Button as={Link} baseStyle="link" to="/drafts">
                     Drafts
                   </Button>
+                  {user.admin && (
+                    <>
+                      <div className="text-border-light dark:text-border-dark font-mono">/</div>
+                      <Button as={Link} baseStyle="link" to="/admin">
+                        Admin
+                      </Button>
+                    </>
+                  )}
                 </div>
               </SidebarSection>
               <SidebarSection>
