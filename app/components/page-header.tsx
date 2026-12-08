@@ -8,8 +8,8 @@ export default function PageHeader({
   title?: string;
 }) {
   return (
-    <div className="mb-12 flex items-right flex-nowrap gap-4" {...props}>
-      {!!title && <h1 className="text-4xl flex-1 font-serif font-medium">{title}</h1>}
+    <div className="mb-12 flex flex-wrap items-center gap-4" {...props}>
+      {!!title && <h1 className="text-4xl grow font-serif font-medium">{title}</h1>}
       {children}
     </div>
   );

@@ -14,7 +14,7 @@ export default function Header({
   handleSidebar?: () => void;
 }) {
   return (
-    <div className="flex py-12 xl:py-18 gap-3 items-center">
+    <div className="flex py-6 sm:py-12 xl:py-18 gap-3 items-center">
       {/* The logo shrinks first so the header fits on narrow phones. */}
       <Link to="/" className="block flex-1 min-w-0">
         <Logo className="block w-full max-w-[185px] h-auto text-primary-light dark:text-primary-dark" />
