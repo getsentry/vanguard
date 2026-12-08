@@ -142,6 +142,17 @@ describe("notify", () => {
     const imgUrl = message.html.match(/http:\/\/localhost\/foo.jpg/);
     expect(imgUrl[0]).toBeDefined();
   });
+
+  test("renders footnotes", async () => {
+    post.content = "Shipped it.[^v4]\n\n[^v4]: See [the docs](https://cli.sentry.dev).";
+    await notify({ post, config: mailConfig, transport });
+    expect(outbox.length).toBe(1);
+    const { html } = outbox[0];
+
+    expect(html).toContain('href="#footnote-v4"');
+    expect(html).toContain('<li id="footnote-v4">');
+    expect(html).toContain('<a href="https://cli.sentry.dev">the docs</a>');
+  });
 });
 
 describe("notifyComment", () => {

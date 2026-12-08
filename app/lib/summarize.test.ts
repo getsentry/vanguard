@@ -15,4 +15,9 @@ describe("summarize", () => {
     const result = summarize("**hello world**\n\nthis is a test\n\nfoo bar", 8);
     expect(result).toBe("hello...");
   });
+
+  test("ignores footnote refs and definitions", async () => {
+    const result = summarize("Shipped it.[^v4]\n\n[^v4]: A footnote.");
+    expect(result).toBe("Shipped it.");
+  });
 });

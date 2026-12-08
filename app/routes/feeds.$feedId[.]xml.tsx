@@ -3,7 +3,7 @@ import { getFeed } from "~/models/feed.server";
 import { getPostList } from "~/models/post.server";
 import { getPostLink } from "~/components/post-link";
 import invariant from "tiny-invariant";
-import { marked } from "marked";
+import { marked } from "~/lib/marked";
 import { escapeCdata, escapeHtml } from "~/lib/html";
 import summarize from "~/lib/summarize";
 import { buildUrl } from "~/lib/http";
