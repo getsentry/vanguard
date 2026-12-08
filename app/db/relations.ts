@@ -4,6 +4,7 @@ import {
   categoryEmails,
   categoryMetas,
   categorySlacks,
+  categorySubscriptions,
   feedToPost,
   feeds,
   postComments,
@@ -29,6 +30,18 @@ export const categoriesRelations = relations(categories, ({ many }) => ({
   slackConfig: many(categorySlacks),
   emailConfig: many(categoryEmails),
   metaConfig: many(categoryMetas),
+  subscriptions: many(categorySubscriptions),
+}));
+
+export const categorySubscriptionsRelations = relations(categorySubscriptions, ({ one }) => ({
+  category: one(categories, {
+    fields: [categorySubscriptions.categoryId],
+    references: [categories.id],
+  }),
+  user: one(users, {
+    fields: [categorySubscriptions.userId],
+    references: [users.id],
+  }),
 }));
 
 export const categorySlacksRelations = relations(categorySlacks, ({ one }) => ({

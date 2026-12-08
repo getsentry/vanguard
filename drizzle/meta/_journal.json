@@ -8,6 +8,13 @@
       "when": 1777023779397,
       "tag": "0000_wise_nebula",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796742935216,
+      "tag": "0001_category_subscription",
+      "breakpoints": true
     }
   ]
 }

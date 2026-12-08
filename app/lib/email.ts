@@ -17,6 +17,9 @@ import type { User } from "~/models/user.server";
 export type EmailConfig = {
   to: string;
   subjectPrefix?: string;
+  // A copy for one person following the category: replies go to the author,
+  // and the author isn't cc'd once per follower.
+  follower?: boolean;
 };
 
 const renderer = new marked.Renderer();
@@ -99,8 +102,8 @@ export const notify = async ({
       from: `"Sentry Vanguard" <${process.env.SMTP_FROM}>`,
       to: config.to,
       subject,
-      replyTo: config.to,
-      cc: [sender],
+      replyTo: config.follower ? sender : config.to,
+      cc: config.follower ? [] : [sender],
       sender,
       text: `View this post on Vanguard: ${postUrl}\n\n${post.content}`,
       html,

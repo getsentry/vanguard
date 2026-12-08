@@ -4,6 +4,7 @@ import { and, eq, inArray, or, sql } from "drizzle-orm";
 import * as email from "../lib/email";
 import * as slack from "../lib/slack";
 import { getSlackUserId } from "../lib/gibpotato";
+import { getCategorySubscribers } from "~/models/category-subscription.server";
 import { db } from "~/db/client";
 import {
   categories,
@@ -85,6 +86,18 @@ export function announcePost(post: PostQueryType): void {
         );
         await Promise.all(
           emailConfig.map((config) => email.notify({ post, config: config as email.EmailConfig })),
+        );
+
+        const followers = (await getCategorySubscribers({ categoryId: post.categoryId })).filter(
+          (user) => user.id !== post.authorId,
+        );
+        console.log(
+          `[announcePost] category followers — post=${post.id} category=${post.categoryId} count=${followers.length}`,
+        );
+        await Promise.all(
+          followers.map((user) =>
+            email.notify({ post, config: { to: user.email, follower: true } }),
+          ),
         );
 
         let slackConfig: slack.SlackConfig[] = await db.query.categorySlacks.findMany({
