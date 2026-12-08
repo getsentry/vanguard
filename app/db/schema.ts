@@ -157,23 +157,6 @@ export const postComments = pgTable("PostComment", {
   parentId: text("parentId"),
 });
 
-export const categorySubscriptions = pgTable(
-  "CategorySubscription",
-  {
-    id: text("id")
-      .primaryKey()
-      .$defaultFn(() => createId()),
-    categoryId: text("categoryId")
-      .notNull()
-      .references(() => categories.id),
-    userId: text("userId")
-      .notNull()
-      .references(() => users.id),
-    createdAt: timestamp("createdAt").notNull().defaultNow(),
-  },
-  (t) => [unique().on(t.categoryId, t.userId)],
-);
-
 export const postSubscriptions = pgTable(
   "PostSubscription",
   {

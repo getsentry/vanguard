@@ -315,7 +315,7 @@ export default function Index() {
       <h2>Post Notifications</h2>
       <HelpText>
         When a post here is published with announcements, it&apos;s sent to this Slack channel and
-        email address. People can also follow the category from its page to get their own email.
+        email address.
       </HelpText>
 
       <div>

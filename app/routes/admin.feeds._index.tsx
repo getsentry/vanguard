@@ -32,7 +32,7 @@ export default function Index() {
       <div className="-mt-8 mb-8">
         <HelpText>
           A feed sends published posts to another site, like a public blog, through an RSS URL and
-          an optional webhook. To get posts yourself, follow a category from its page instead.
+          an optional webhook.
         </HelpText>
       </div>
       <Paginated
