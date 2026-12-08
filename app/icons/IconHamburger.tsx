@@ -9,12 +9,7 @@ export default function IconHamburger({
 }) {
   const pathStyles = "origin-center ease-in-out duration-1000";
   return (
-    <svg
-      fill="none"
-      viewBox="0 0 32 32"
-      className={classNames("absolute z-[1000] right-0 block xl:hidden cursor-pointer")}
-      {...props}
-    >
+    <svg fill="none" viewBox="0 0 32 32" aria-hidden="true" {...props}>
       <path
         className={classNames(pathStyles, showSidebar ? "opacity-0 translate-y-1" : "opacity-100")}
         stroke="currentColor"
