@@ -50,18 +50,14 @@ export default function Post({
       <div className="flex font-mono gap-5 mb-6">
         <Avatar user={post.author} />
         <div className="flex flex-1 flex-col justify-between">
-          <div className="font-medium">
+          <div className="font-medium flex items-center gap-2">
             <Link to={`/u/${post.author.email}`}>{getDisplayName(post.author)}</Link>
+            {summary && <NewBadge publishedAt={post.publishedAt} />}
           </div>
           <div className="text-muted-light dark:text-muted-dark flex">
             <div>
               <TimeSince date={post.publishedAt || post.createdAt} />
             </div>
-            {summary && (
-              <div className="ml-2 flex items-center">
-                <NewBadge publishedAt={post.publishedAt} />
-              </div>
-            )}
             {summary && totalComments !== undefined && (
               <>
                 <Middot />

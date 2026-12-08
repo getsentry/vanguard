@@ -9,7 +9,12 @@ let previousVisit: number | null | undefined;
 
 function getPreviousVisit(): number | null {
   if (previousVisit === undefined) {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Storage can be blocked (e.g. strict privacy settings). Treat it as a first visit.
+    }
     previousVisit = stored ? Number(stored) : null;
   }
   return previousVisit;
@@ -23,7 +28,11 @@ export function useRecordFeedVisit() {
     // against this visit from now on, so posts published later in the same
     // session still get marked when you come back to the feed.
     if (getPreviousVisit() === null) previousVisit = now;
-    window.localStorage.setItem(STORAGE_KEY, String(now));
+    try {
+      window.localStorage.setItem(STORAGE_KEY, String(now));
+    } catch {
+      // Without storage there is just no "New" label next time.
+    }
   }, []);
 }
 
