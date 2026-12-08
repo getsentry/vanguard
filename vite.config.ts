@@ -32,9 +32,6 @@ export default defineConfig((config) => ({
   build: {
     sourcemap: true,
   },
-  optimizeDeps: {
-    exclude: ["react-router-dom"],
-  },
   server: {
     watch: {
       // 1Password keeps re-syncing `.env`, and Vite restarts the dev server
