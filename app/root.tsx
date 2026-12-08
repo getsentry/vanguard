@@ -136,7 +136,7 @@ function App() {
           {!!user && (
             <>
               <SidebarSection>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3 pr-12 xl:gap-4 xl:pr-0">
                   <Link to="/settings">
                     <Avatar user={user} size="2rem" />
                   </Link>
