@@ -125,7 +125,7 @@ function App() {
         import.meta.env.MODE !== "production" && <EnvNotice variant="development" />
       )}
       {/* Leave room below the footer when a page has the fixed form action bar. */}
-      <div className="relative has-[[data-form-actions]]:pb-44 sm:has-[[data-form-actions]]:pb-24">
+      <div className="relative has-[[data-form-actions]]:pb-44 sm:has-[[data-form-actions]]:pb-28">
         <div className="xl:pb-24 xl:px-20 xl:mr-[30rem] relative">
           <Container>
             <Header showSidebar={showSidebar} handleSidebar={handleSidebar} user={user} />
