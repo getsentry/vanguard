@@ -1,5 +1,4 @@
 import Link from "./link";
-import Middot from "./middot";
 
 export type Props = {
   version?: string;
@@ -8,26 +7,21 @@ export type Props = {
 
 export default function Footer({ version, admin }: Props) {
   return (
-    <div className="flex justify-between text-xs text-secondary-light dark:text-secondary-dark">
-      <div>
-        <span>Vanguard {version ? version.substring(0, 7) : ""}</span> <Middot />{" "}
+    <footer className="mt-16 mb-10 xl:mb-0 pt-6 border-t border-border-light dark:border-border-dark flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm text-secondary-light dark:text-secondary-dark print:hidden">
+      <p>
+        Vanguard
+        {version && <span className="ml-2 font-mono text-xs">{version.substring(0, 7)}</span>}
+      </p>
+      <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
         <Link to="/about">About</Link>
-      </div>
-      <div>
-        {admin && (
-          <>
-            <Link to="/admin">Admin</Link> <Middot />{" "}
-          </>
-        )}
-        <span>
-          <a
-            href="https://github.com/getsentry/vanguard"
-            className="text-link-light dark:text-link-dark hover:underline"
-          >
-            GitHub
-          </a>
-        </span>
-      </div>
-    </div>
+        {admin && <Link to="/admin">Admin</Link>}
+        <a
+          href="https://github.com/getsentry/vanguard"
+          className="text-link-light dark:text-link-dark hover:underline"
+        >
+          GitHub
+        </a>
+      </nav>
+    </footer>
   );
 }
