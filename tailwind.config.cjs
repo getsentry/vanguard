@@ -48,7 +48,7 @@ module.exports = {
         dark: "#aaa1c3",
       },
       link: {
-        light: "#f0345f",
+        light: "#d81b47",
         dark: "#FF557C",
       },
       loading: {
@@ -95,7 +95,7 @@ module.exports = {
             dark: "#1d142a",
           },
           text: {
-            light: "#857aaa",
+            light: "#6e6496",
             dark: "#857aaa",
           },
         },

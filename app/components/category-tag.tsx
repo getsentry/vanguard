@@ -54,12 +54,24 @@ function hexToRgb(colorHex: string) {
     : null;
 }
 
+// WCAG relative luminance of an sRGB color.
+function luminance({ r, g, b }: { r: number; g: number; b: number }) {
+  const [lr, lg, lb] = [r, g, b].map((v) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+}
+
+// Pick whichever of black or white text reads better on the category color.
 function contrastColor(colorHex: string) {
   const rgb = hexToRgb(colorHex);
   if (!rgb) return "black";
 
-  const brightness = Math.round((rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1000);
-  return brightness > 125 ? "black" : "#eeeeee";
+  const bg = luminance(rgb);
+  const onWhite = 1.05 / (bg + 0.05);
+  const onBlack = (bg + 0.05) / 0.05;
+  return onBlack >= onWhite ? "black" : "white";
 }
 
 export const categoryTagStyles = (colorHex?: string | null) => {

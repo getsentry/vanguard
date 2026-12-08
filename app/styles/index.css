@@ -135,14 +135,14 @@ label select {
 }
 
 .editor-toolbar {
-  @apply flex p-2 w-full rounded-t bg-bg-light dark:bg-bg-dark border border-b-0 border-border-light dark:border-border-dark;
-
-  min-width: max-content;
+  @apply flex flex-wrap p-2 w-full rounded-t bg-bg-light dark:bg-bg-dark border border-b-0 border-border-light dark:border-border-dark;
 }
 
 .editor-toolbar button,
 .editor-toolbar a {
   @apply text-primary-light dark:text-primary-dark text-sm inline-flex items-center justify-center w-6 h-6;
+  /* Fingers need bigger targets than a mouse pointer. */
+  @apply pointer-coarse:w-11 pointer-coarse:h-11;
   @apply hover:bg-violet-300 hover:text-violet-800 focus:relative focus:shadow-sm focus:shadow-violet-500;
 }
 

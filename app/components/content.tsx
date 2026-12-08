@@ -3,7 +3,7 @@ import type { ComponentPropsWithRef } from "react";
 export default function Content(props: ComponentPropsWithRef<"div">) {
   return (
     <div
-      className="prose dark:prose-invert prose-a:text-link-light dark:prose-a:text-link-dark max-w-none"
+      className="prose dark:prose-invert prose-h1:text-2xl sm:prose-h1:text-3xl prose-a:text-link-light dark:prose-a:text-link-dark max-w-none"
       {...props}
     />
   );
