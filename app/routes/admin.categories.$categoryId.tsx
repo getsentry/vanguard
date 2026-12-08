@@ -85,6 +85,14 @@ export async function action({ request, params }: ActionFunctionArgs) {
     return Response.json({ errors: { slug: "Slug is required" } }, { status: 400 });
   }
 
+  const sameSlug = await getCategory({ slug });
+  if (sameSlug && sameSlug.id !== category.id) {
+    return Response.json(
+      { errors: { slug: "Another category already uses this slug" } },
+      { status: 400 },
+    );
+  }
+
   // TODO: validate
   if (typeof colorHex !== "string" || colorHex.length === 0) {
     return Response.json({ errors: { colorHex: "Color is required" } }, { status: 400 });

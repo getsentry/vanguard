@@ -1,4 +1,4 @@
-import { eq, and, asc, inArray, sql } from "drizzle-orm";
+import { eq, and, asc, desc, inArray, sql } from "drizzle-orm";
 import invariant from "tiny-invariant";
 
 import { db } from "~/db/client";
@@ -29,6 +29,26 @@ export async function getCommentList({
     where: and(eq(postComments.deleted, false), eq(postComments.postId, postId)),
     with: { author: { columns: PUBLIC_USER_COLUMNS } },
     orderBy: asc(postComments.createdAt),
+    offset,
+    limit,
+  });
+}
+
+// Every comment on the site, newest first, for the admin moderation list.
+export async function getAllCommentList({
+  offset = 0,
+  limit = 50,
+}: {
+  offset?: number;
+  limit?: number;
+}) {
+  return db.query.postComments.findMany({
+    where: eq(postComments.deleted, false),
+    with: {
+      author: { columns: PUBLIC_USER_COLUMNS },
+      post: { columns: { id: true, title: true } },
+    },
+    orderBy: desc(postComments.createdAt),
     offset,
     limit,
   });

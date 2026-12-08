@@ -3,6 +3,7 @@ import { redirect } from "react-router";
 import { Form, useActionData } from "react-router";
 
 import { requireAdmin } from "~/services/auth.server";
+import { getCategory } from "~/models/category.server";
 import { db } from "~/db/client";
 import { categories, categoryEmails, categorySlacks } from "~/db/schema";
 import FormActions from "~/components/form-actions";
@@ -39,6 +40,13 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (typeof slug !== "string" || slug.length === 0) {
     return Response.json({ errors: { slug: "Slug is required" } }, { status: 400 });
+  }
+
+  if (await getCategory({ slug })) {
+    return Response.json(
+      { errors: { slug: "Another category already uses this slug" } },
+      { status: 400 },
+    );
   }
 
   // TODO: validate

@@ -158,6 +158,7 @@ export default function PostComments({
   const [inReplyTo, setInReplyTo] = useState<PostComment | null>(null);
 
   const onDeleteComment = async (comment: PostComment) => {
+    if (!confirm("Delete this comment?")) return;
     if (await deleteComment(comment.postId, comment.id)) {
       setCommentList(commentList.filter((c) => c.id !== comment.id));
     }
