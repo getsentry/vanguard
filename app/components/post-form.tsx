@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Form } from "react-router";
+import { Form, useLocation, useNavigation } from "react-router";
 
 import type { CategoryWithMeta as Category } from "../models/category.server";
 import type { PublicFeed } from "../models/feed.server";
@@ -124,6 +124,21 @@ export default function PostForm({
 }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [storedDraft, setStoredDraft] = useLocalStorage("draft", {});
+  const navigation = useNavigation();
+  const location = useLocation();
+
+  // Keep the local copy until the save works. The action redirects to the
+  // post when it saves, so a submission that leaves this page means it's safe
+  // to forget. On an error you come back to the form with your text intact.
+  useEffect(() => {
+    if (
+      navigation.state === "loading" &&
+      navigation.formMethod &&
+      navigation.location.pathname !== location.pathname
+    ) {
+      setStoredDraft({});
+    }
+  }, [navigation.state]);
 
   if (!initialData) {
     initialData = storedDraft;
@@ -146,9 +161,6 @@ export default function PostForm({
         width: "100%",
       }}
       className="p-4"
-      onSubmit={() => {
-        setStoredDraft({});
-      }}
       onChange={(e) => {
         const target = e.target as HTMLInputElement;
         const match = target.name.match(/^meta\[(.+)\]$/);
@@ -166,6 +178,7 @@ export default function PostForm({
           <input
             name="title"
             required
+            maxLength={255}
             placeholder="Title"
             autoFocus
             defaultValue={initialData?.title}
@@ -268,9 +281,16 @@ export default function PostForm({
               </Button>
             )
           ) : (
-            <Button type="submit" mode="primary" name="published" value="false">
-              Save Draft
-            </Button>
+            <>
+              <div className="self-center text-left">
+                <HelpText>
+                  Only people with the link can see a draft. You can publish it after saving.
+                </HelpText>
+              </div>
+              <Button type="submit" mode="primary" name="published" value="false">
+                Save Draft
+              </Button>
+            </>
           )}
           {canDelete && (
             <Button type="submit" name="deleted" value="true" mode="danger">
