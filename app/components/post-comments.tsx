@@ -4,6 +4,7 @@ import { ResetIcon } from "@radix-ui/react-icons";
 import Block from "~/components/block";
 import Avatar from "./avatar";
 import Button from "./button";
+import HelpText from "./help-text";
 import CommentForm from "./comment-form";
 import Markdown from "./markdown";
 import Middot from "./middot";
@@ -51,23 +52,32 @@ const SubscribeButton = ({ postId, initialValue }) => {
   const label = value ? "Unsubscribe" : "Subscribe";
 
   return (
-    <Button
-      size="sm"
-      onClick={async () => {
-        setLoading(true);
-        try {
-          const active = await toggleSubscription(postId, !value);
-          if (active !== undefined) {
-            setValue(active);
+    <>
+      <Button
+        size="sm"
+        onClick={async () => {
+          setLoading(true);
+          try {
+            const active = await toggleSubscription(postId, !value);
+            if (active !== undefined) {
+              setValue(active);
+            }
+          } finally {
+            setLoading(false);
           }
-        } finally {
-          setLoading(false);
-        }
-      }}
-      disabled={loading}
-    >
-      {loading ? "..." : label}
-    </Button>
+        }}
+        disabled={loading}
+      >
+        {loading ? "..." : label}
+      </Button>
+      <div className="basis-full sm:flex-1">
+        <HelpText>
+          {value
+            ? "You'll get an email when someone comments here."
+            : "Subscribe to get an email when someone comments here."}
+        </HelpText>
+      </div>
+    </>
   );
 };
 
@@ -109,8 +119,15 @@ const Comment = ({
             )}
             <div className="flex-1 text-right">
               {!comment.parentId && (
-                <Button size="xs" baseStyle="link" onClick={() => onReplyTo(comment)}>
-                  <ResetIcon />
+                <Button
+                  size="xs"
+                  baseStyle="link"
+                  aria-label="Reply"
+                  onClick={() => onReplyTo(comment)}
+                >
+                  <span className="inline-flex items-center gap-1">
+                    <ResetIcon /> <span className="hidden sm:inline">Reply</span>
+                  </span>
                 </Button>
               )}
             </div>
@@ -183,7 +200,7 @@ export default function PostComments({
   // small and im lazy
   return (
     <Block className="print:hidden">
-      <div className="flex items-center mb-6 gap-6">
+      <div className="flex flex-wrap items-center mb-6 gap-x-6 gap-y-2">
         <h3 className="text-2xl font-bold">Comments</h3>
         <SubscribeButton postId={post.id} initialValue={hasSubscription} />
       </div>

@@ -7,7 +7,7 @@ import type { PostQueryType as PostType } from "~/models/post.server";
 import Middot from "./middot";
 import DefinitionList from "./definition-list";
 import { Fragment } from "react";
-import { ChatBubbleIcon, HeartIcon } from "@radix-ui/react-icons";
+import { ChatBubbleIcon, FaceIcon } from "@radix-ui/react-icons";
 import TimeSince from "./timeSince";
 import DraftNote from "./draft-note";
 import NewBadge from "./new-badge";
@@ -61,12 +61,12 @@ export default function Post({
             {summary && totalComments !== undefined && (
               <>
                 <Middot />
-                <div className="flex items-center gap-2">
-                  <HeartIcon /> {totalReactions.toLocaleString()}
+                <div className="flex items-center gap-2" title="Reactions">
+                  <FaceIcon aria-label="Reactions" /> {totalReactions.toLocaleString()}
                 </div>
                 <Middot />
-                <div className="flex items-center gap-2">
-                  <ChatBubbleIcon /> {totalComments.toLocaleString()}
+                <div className="flex items-center gap-2" title="Comments">
+                  <ChatBubbleIcon aria-label="Comments" /> {totalComments.toLocaleString()}
                 </div>
               </>
             )}
