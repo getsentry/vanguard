@@ -36,8 +36,8 @@ export default function Comments() {
                 <tr>
                   <th>Comment</th>
                   <th>Post</th>
-                  <th>Author</th>
-                  <th>Date</th>
+                  <th className="hidden sm:table-cell">Author</th>
+                  <th className="hidden sm:table-cell">Date</th>
                 </tr>
               </thead>
               <tbody>
@@ -47,14 +47,17 @@ export default function Comments() {
                       <Link to={`/p/${comment.post.id}#c_${comment.id}`}>
                         {excerpt(comment.content)}
                       </Link>
+                      <div className="sm:hidden text-sm text-secondary-light dark:text-secondary-dark">
+                        {comment.author.email} · <TimeSince date={comment.createdAt} />
+                      </div>
                     </td>
                     <td>
                       <PostLink post={comment.post}>{comment.post.title}</PostLink>
                     </td>
-                    <td>
+                    <td className="hidden sm:table-cell">
                       <Link to={`/u/${comment.author.email}`}>{comment.author.email}</Link>
                     </td>
-                    <td>
+                    <td className="hidden sm:table-cell">
                       <TimeSince date={comment.createdAt} />
                     </td>
                   </tr>
