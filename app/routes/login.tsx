@@ -1,25 +1,36 @@
-import type { LoaderFunctionArgs } from "react-router";
-import { Form, redirect, useLoaderData } from "react-router";
+import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
+import { Form, redirect } from "react-router";
 
 import Button from "~/components/button";
 import Link from "~/components/link";
 import { previewAutoLoginEnabled } from "~/services/preview-auto-login.server";
+import { getSafeRedirect, getSession, sessionStorage } from "~/services/session.server";
 
-export async function loader({ request }: LoaderFunctionArgs) {
-  const url = new URL(request.url);
-  let redirectTo = url.searchParams.get("redirectTo");
-  if (!redirectTo || redirectTo?.indexOf("/") !== 0) redirectTo = "/";
+function getRedirectTo(request: Request) {
+  return getSafeRedirect(new URL(request.url).searchParams.get("redirectTo"));
+}
 
+export function loader({ request }: LoaderFunctionArgs) {
   // On Vercel Preview deploys with PREVIEW_AUTO_LOGIN=1, auth is bypassed and
   // the user is already "signed in" as the seeded Preview User — skip the
   // login page entirely.
-  if (previewAutoLoginEnabled) throw redirect(redirectTo);
+  if (previewAutoLoginEnabled) throw redirect(getRedirectTo(request));
+  return null;
+}
 
-  return { redirectTo };
+// Remember where the user was headed, then hand off to Google. The 307 keeps
+// the POST, and the OAuth strategy saves this session (with redirectTo in it)
+// when it stores its state, so the callback can read it back.
+export async function action({ request }: ActionFunctionArgs) {
+  const session = await getSession(request);
+  session.set("redirectTo", getRedirectTo(request));
+  return redirect("/auth/google", {
+    status: 307,
+    headers: { "Set-Cookie": await sessionStorage.commitSession(session) },
+  });
 }
 
 export default function Login() {
-  const { redirectTo } = useLoaderData<typeof loader>();
   return (
     <div className="max-w-sm mx-auto my-24">
       <div className="flex flex-grow items-center justify-center px-4">
@@ -27,11 +38,7 @@ export default function Login() {
       </div>
 
       <div className="min-w-sm mt-8 flex-1">
-        <Form
-          action={`/auth/google?redirectTo=${redirectTo}`}
-          method="post"
-          className="flex justify-center"
-        >
+        <Form method="post" className="flex justify-center">
           <Button mode="primary">
             <svg
               className="-ml-1 mr-2 h-4 w-4"
