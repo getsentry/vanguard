@@ -2,6 +2,7 @@ import PostLink from "~/components/post-link";
 import Avatar from "~/components/avatar";
 import TimeSince from "./timeSince";
 import Link from "./link";
+import NewBadge from "./new-badge";
 import { getDisplayName } from "~/lib/user";
 
 export default function PostList({ postList }) {
@@ -48,6 +49,7 @@ export default function PostList({ postList }) {
             <div className="text-xs">
               <TimeSince date={post.publishedAt} />
             </div>
+            <NewBadge publishedAt={post.publishedAt} />
           </div>
         </li>
       ))}

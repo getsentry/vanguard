@@ -9,6 +9,8 @@ import { requireUser } from "~/services/auth.server";
 import { default as PostTemplate } from "~/components/post";
 import PostReactions from "~/components/post-reactions";
 import PostComments from "~/components/post-comments";
+import Link from "~/components/link";
+import { ArrowLeftIcon } from "@radix-ui/react-icons";
 import { hasSubscription } from "~/models/post-subscription.server";
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
@@ -91,6 +93,14 @@ export default function PostDetailsPage() {
 
   return (
     <div>
+      {/* People often land here from a shared link, so point them at the feed. */}
+      <div className="mb-6 font-mono text-sm print:hidden">
+        <Link to="/">
+          <span className="inline-flex items-center gap-1">
+            <ArrowLeftIcon aria-hidden /> All posts
+          </span>
+        </Link>
+      </div>
       <PostTemplate post={post} canEdit={canEdit} isAdmin={user.admin} reactions={reactions} />
       {post.published && (
         <>
