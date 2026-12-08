@@ -17,5 +17,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
     id: params.commentId,
   });
 
-  return Response.json({}, { status: 204 });
+  // A 204 can't carry a body, so `Response.json({}, { status: 204 })` throws
+  // and the client sees a 500 even though the comment was deleted.
+  return Response.json({});
 }

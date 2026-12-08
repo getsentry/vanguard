@@ -6,17 +6,20 @@ import { paginate } from "~/lib/paginator";
 import Paginated from "~/components/paginated";
 import PostLink from "~/components/post-link";
 import PageHeader from "~/components/page-header";
-import { getCommentList } from "~/models/post-comments.server";
+import { getAllCommentList } from "~/models/post-comments.server";
 import TimeSince from "~/components/timeSince";
 import Link from "~/components/link";
 
 export async function loader({ request }: LoaderFunctionArgs) {
-  const user = await requireAdmin(request);
+  await requireAdmin(request);
   const url = new URL(request.url);
   const cursor = url.searchParams.get("cursor");
-  const commentListPaginated = await paginate(getCommentList, { userId: user.id }, cursor);
+  const commentListPaginated = await paginate(getAllCommentList, {}, cursor);
   return { commentListPaginated };
 }
+
+const excerpt = (content: string, length = 80) =>
+  content.length > length ? `${content.slice(0, length).trimEnd()}…` : content;
 
 export default function Comments() {
   const { commentListPaginated } = useLoaderData<typeof loader>();
@@ -31,6 +34,7 @@ export default function Comments() {
             <table className="table table-auto">
               <thead>
                 <tr>
+                  <th>Comment</th>
                   <th>Post</th>
                   <th>Author</th>
                   <th>Date</th>
@@ -39,6 +43,11 @@ export default function Comments() {
               <tbody>
                 {result.map((comment) => (
                   <tr key={comment.id}>
+                    <td>
+                      <Link to={`/p/${comment.post.id}#c_${comment.id}`}>
+                        {excerpt(comment.content)}
+                      </Link>
+                    </td>
                     <td>
                       <PostLink post={comment.post}>{comment.post.title}</PostLink>
                     </td>
