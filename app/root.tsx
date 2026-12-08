@@ -70,7 +70,7 @@ export function ErrorBoundary() {
   return (
     <Document title="Internal Server Error">
       <div
-        className="xl:pb-24 px-20 mr-[30rem] relative z-10"
+        className="xl:pb-24 xl:px-20 xl:mr-[30rem] relative z-10"
         style={{
           transition: "margin-right 0.2s ease-in-out",
         }}

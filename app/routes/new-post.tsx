@@ -1,11 +1,12 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { redirect } from "react-router";
-import { useActionData, useLoaderData } from "react-router";
+import { Link, useActionData, useLoaderData } from "react-router";
 
 import { announcePost, createPost, syndicatePost } from "~/models/post.server";
 import { requireUser } from "~/services/auth.server";
 import { getCategory, getCategoryList } from "~/models/category.server";
 import PostForm from "~/components/post-form";
+import Button from "~/components/button";
 import { getPostLink } from "~/components/post-link";
 import { getFeedList } from "~/models/feed.server";
 
@@ -110,5 +111,22 @@ export default function NewPostPage() {
       feedList={loaderData.feedList}
       errors={actionData?.errors}
     />
+  );
+}
+
+// Shown inside the normal page layout instead of the bare root error page.
+// PostForm keeps what you typed in localStorage until a save succeeds, so
+// going back to the form restores it.
+export function ErrorBoundary() {
+  return (
+    <div className="py-8">
+      <h2 className="font-serif text-3xl mb-4">Your post wasn't saved</h2>
+      <p className="mb-6">
+        Something went wrong on our end. What you typed is still on this device.
+      </p>
+      <Button as={Link} to="/new-post" mode="primary">
+        Back to your post
+      </Button>
+    </div>
   );
 }
