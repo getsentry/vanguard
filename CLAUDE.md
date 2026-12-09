@@ -166,6 +166,8 @@ Guard helpers in `app/services/auth.server.ts`:
 - `requireUser(request)` → `User`
 - `requireAdmin(request)` → `User` (throws redirect to `/403` if not admin)
 
+The read-only `/api/posts` routes use `requireApiUser(request)` from `app/services/api-auth.server.ts` instead: it accepts a Google access token as a bearer token (see the README) and throws a 401 response.
+
 **No `context` parameter.** RR7 without a custom server has no `getLoadContext()` — guards parse the session cookie directly from the request.
 
 ### Loader / action return shapes
@@ -226,7 +228,7 @@ See `.env.example` for the full current list. High level:
 | Category | Vars                                                                                                   |
 | -------- | ------------------------------------------------------------------------------------------------------ |
 | Core     | `DATABASE_URL`, `SESSION_SECRET`, `BASE_URL`                                                           |
-| Auth     | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_HD`                                                |
+| Auth     | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_HD`, `GOOGLE_API_CLIENT_IDS`                       |
 | Storage  | `BLOB_READ_WRITE_TOKEN` (run `vercel env pull` after linking)                                          |
 | Email    | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`                                        |
 | Slack    | `SLACK_WEBHOOK_URL`, `SLACK_CHANNEL`, `SLACK_USERNAME`, `SLACK_ICON_URL`, `GIBPOTATO_API_KEY`          |
