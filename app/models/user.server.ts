@@ -134,17 +134,32 @@ export async function upsertUser({
       .returning();
     return user;
   } catch {
-    // handles a rare case where an externalId was not set for an existing email
+    // handles a rare case where an externalId was not set for an existing email,
+    // such as a user that the API created by email before their first login
     const [user] = await db
       .insert(users)
       .values({ email, externalId, admin })
       .onConflictDoUpdate({
         target: users.email,
-        set: { externalId },
+        set: admin ? { externalId, admin } : { externalId },
       })
       .returning();
     return user;
   }
+}
+
+/**
+ * Find or create a user by email alone, for API callers that assert an email
+ * but carry no Google account ID. Never touches externalId or admin, so the
+ * user's next Google login links its account as usual.
+ */
+export async function upsertUserByEmail(email: User["email"]) {
+  const [user] = await db
+    .insert(users)
+    .values({ email })
+    .onConflictDoUpdate({ target: users.email, set: { email } })
+    .returning({ id: users.id });
+  return user;
 }
 
 export async function updateUser({

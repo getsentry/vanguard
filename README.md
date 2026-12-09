@@ -49,6 +49,17 @@ Ensure your OAuth client in the Google Cloud Console has every environment's cal
 - Local dev: `http://localhost:5173/auth/google/callback`
 - Production: `https://<your-domain>/auth/google/callback`
 
+#### API access for Junior
+
+The read-only `GET /api/posts?q=&category=&cursor=` and `GET /api/posts/:postId` routes also accept a short-lived JWT that Junior signs for the person it acts for, sent as `Authorization: Bearer <jwt>`. Vanguard verifies it as RS256 against Junior's JWKS and accepts it only if its issuer is `JUNIOR_ISSUER`, its audience is `BASE_URL`, it was issued in the last 5 minutes and lives at most 5 minutes, and its subject is an email in `GOOGLE_HD`. Without `JUNIOR_JWKS_URL`, these routes return 401 for every token.
+
+```sh
+JUNIOR_JWKS_URL=https://junior-prod.sentry.dev/.well-known/vanguard-jwks.json
+JUNIOR_ISSUER=https://junior-prod.sentry.dev
+```
+
+Junior's signing key can act as any employee in Vanguard. The API is read-only, so that grants nothing beyond what every employee can already read. If write routes are ever added, this trust model needs a Security review first.
+
 The first user to sign in on an empty database is automatically granted admin rights — this bootstraps the initial admin on a fresh install. Subsequent users sign in as regular users; promote them with `pnpm user make-admin <email>`.
 
 ### Sentry
