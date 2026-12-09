@@ -1,20 +1,21 @@
 // @ts-nocheck
-import * as Fixtures from "~/lib/test/fixtures";
-import {
-  API_CLIENT_ID,
-  buildApiRequest,
-  mockTokenInfo,
-  stubApiAuthEnv,
-} from "~/lib/test/google-token";
-import { clearApiTokenCache, requireApiUser } from "~/services/api-auth.server";
+import { generateKeyPair } from "jose";
 
-async function expectUnauthorized(promise: Promise<unknown>) {
-  await expect(promise).rejects.toSatisfy((err: Response) => err.status === 401);
+import * as Fixtures from "~/lib/test/fixtures";
+import { buildApiRequest, signApiToken, stubApiAuthEnv } from "~/lib/test/junior-token";
+import { requireApiUser } from "~/services/api-auth.server";
+
+const URL = "http://localhost/api/posts";
+const now = () => Math.floor(Date.now() / 1000);
+
+async function expectUnauthorized(token: string | null) {
+  await expect(requireApiUser(await buildApiRequest(URL, token))).rejects.toSatisfy(
+    (err: Response) => err.status === 401,
+  );
 }
 
 describe("requireApiUser", () => {
   beforeEach(() => {
-    clearApiTokenCache();
     stubApiAuthEnv();
   });
 
@@ -24,77 +25,61 @@ describe("requireApiUser", () => {
   });
 
   it("rejects a request without a bearer token", async () => {
-    const fetchSpy = mockTokenInfo();
-    await expectUnauthorized(requireApiUser(buildApiRequest("http://localhost/api/posts", null)));
-    expect(fetchSpy).not.toHaveBeenCalled();
+    await expectUnauthorized(null);
   });
 
-  it("rejects a token that Google does not accept", async () => {
-    mockTokenInfo({ error: "invalid_token" }, 400);
-    await expectUnauthorized(requireApiUser(buildApiRequest("http://localhost/api/posts")));
+  it("rejects a token with a bad signature", async () => {
+    const { privateKey } = await generateKeyPair("RS256");
+    await expectUnauthorized(await signApiToken({}, { key: privateKey }));
+  });
+
+  it("rejects a token from another issuer", async () => {
+    await expectUnauthorized(await signApiToken({ iss: "https://evil.test" }));
+  });
+
+  it("rejects a token for another audience", async () => {
+    await expectUnauthorized(await signApiToken({ aud: "https://other.test" }));
+  });
+
+  it("rejects a subject outside the workspace domain", async () => {
+    await expectUnauthorized(await signApiToken({ sub: "alice@gmail.com" }));
+  });
+
+  it("rejects a subject that is not an email", async () => {
+    await expectUnauthorized(await signApiToken({ sub: "alice" }));
   });
 
   it("rejects an expired token", async () => {
-    mockTokenInfo({ exp: String(Math.floor(Date.now() / 1000) - 10) });
-    await expectUnauthorized(requireApiUser(buildApiRequest("http://localhost/api/posts")));
+    await expectUnauthorized(await signApiToken({ iat: now() - 120, exp: now() - 60 }));
   });
 
-  it("rejects a token issued to a client that is not allowlisted", async () => {
-    mockTokenInfo({
-      azp: "evil.apps.googleusercontent.com",
-      aud: "evil.apps.googleusercontent.com",
-    });
-    await expectUnauthorized(requireApiUser(buildApiRequest("http://localhost/api/posts")));
+  it("rejects a token issued more than 5 minutes ago", async () => {
+    await expectUnauthorized(await signApiToken({ iat: now() - 301, exp: now() + 60 }));
   });
 
-  it("rejects a token from another domain", async () => {
-    mockTokenInfo({ email: "alice@gmail.com" });
-    await expectUnauthorized(requireApiUser(buildApiRequest("http://localhost/api/posts")));
+  it("rejects a token that lives longer than 5 minutes", async () => {
+    await expectUnauthorized(await signApiToken({ iat: now(), exp: now() + 301 }));
   });
 
-  it("rejects an unverified email", async () => {
-    mockTokenInfo({ email_verified: "false" });
-    await expectUnauthorized(requireApiUser(buildApiRequest("http://localhost/api/posts")));
-  });
-
-  it("rejects every token when no client IDs are configured", async () => {
-    vi.stubEnv("GOOGLE_API_CLIENT_IDS", "");
-    mockTokenInfo();
-    await expectUnauthorized(requireApiUser(buildApiRequest("http://localhost/api/posts")));
+  it("rejects every token when JUNIOR_JWKS_URL is not set", async () => {
+    vi.stubEnv("JUNIOR_JWKS_URL", "");
+    await expectUnauthorized(await signApiToken());
   });
 
   it("resolves a valid token to the matching user", async () => {
-    const existing = await Fixtures.User({
-      email: "alice@sentry.io",
-      externalId: "google-sub-123",
-    });
-    const fetchSpy = mockTokenInfo();
+    const existing = await Fixtures.User({ email: "alice@sentry.io", externalId: "google-123" });
 
-    const user = await requireApiUser(buildApiRequest("http://localhost/api/posts", "abc"));
+    const user = await requireApiUser(await buildApiRequest(URL));
 
     expect(user.id).toBe(existing.id);
     expect(user).not.toHaveProperty("externalId");
-    const [url, init] = fetchSpy.mock.calls[0];
-    expect(url).toBe("https://oauth2.googleapis.com/tokeninfo");
-    expect(String(init.body)).toBe("access_token=abc");
   });
 
-  it("accepts a token whose aud alone is allowlisted", async () => {
-    mockTokenInfo({ azp: "other-project.apps.googleusercontent.com", aud: API_CLIENT_ID });
-    const user = await requireApiUser(buildApiRequest("http://localhost/api/posts"));
-    expect(user.email).toBe("alice@sentry.io");
-  });
-
-  it("creates the user on first use", async () => {
-    mockTokenInfo({ email: "bob@sentry.io", sub: "google-sub-bob" });
-    const user = await requireApiUser(buildApiRequest("http://localhost/api/posts"));
+  it("creates the user on first use without an externalId", async () => {
+    const user = await requireApiUser(
+      await buildApiRequest(URL, await signApiToken({ sub: "Bob@sentry.io" })),
+    );
     expect(user.email).toBe("bob@sentry.io");
-  });
-
-  it("caches a successful check until the token expires", async () => {
-    const fetchSpy = mockTokenInfo();
-    await requireApiUser(buildApiRequest("http://localhost/api/posts"));
-    await requireApiUser(buildApiRequest("http://localhost/api/posts"));
-    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(user.admin).toBe(false);
   });
 });

@@ -1,12 +1,10 @@
 // @ts-nocheck
 import * as Fixtures from "~/lib/test/fixtures";
-import { buildApiRequest, mockTokenInfo, stubApiAuthEnv } from "~/lib/test/google-token";
-import { clearApiTokenCache } from "~/services/api-auth.server";
+import { buildApiRequest, stubApiAuthEnv } from "~/lib/test/junior-token";
 import { loader } from "./api.posts._index";
 
 describe("GET /api/posts", () => {
   beforeEach(() => {
-    clearApiTokenCache();
     stubApiAuthEnv();
   });
 
@@ -17,18 +15,17 @@ describe("GET /api/posts", () => {
 
   it("requires a bearer token", async () => {
     await expect(
-      loader({ request: buildApiRequest("http://localhost/api/posts", null), params: {} }),
+      loader({ request: await buildApiRequest("http://localhost/api/posts", null), params: {} }),
     ).rejects.toSatisfy((err: Response) => err.status === 401);
   });
 
   it("lists published posts and never drafts or deleted posts", async () => {
-    mockTokenInfo();
     const published = await Fixtures.Post({ published: true });
     await Fixtures.Post({ published: false });
     await Fixtures.Post({ published: true, deleted: true });
 
     const res = await loader({
-      request: buildApiRequest("http://localhost/api/posts"),
+      request: await buildApiRequest("http://localhost/api/posts"),
       params: {},
     });
     const body = await res.json();
@@ -46,13 +43,12 @@ describe("GET /api/posts", () => {
   });
 
   it("filters by category slug", async () => {
-    mockTokenInfo();
     const category = await Fixtures.Category();
     const inCategory = await Fixtures.Post({ categoryId: category.id });
     await Fixtures.Post();
 
     const res = await loader({
-      request: buildApiRequest(`http://localhost/api/posts?category=${category.slug}`),
+      request: await buildApiRequest(`http://localhost/api/posts?category=${category.slug}`),
       params: {},
     });
     const body = await res.json();
@@ -62,9 +58,8 @@ describe("GET /api/posts", () => {
   });
 
   it("returns 404 for an unknown category", async () => {
-    mockTokenInfo();
     const res = await loader({
-      request: buildApiRequest("http://localhost/api/posts?category=nope"),
+      request: await buildApiRequest("http://localhost/api/posts?category=nope"),
       params: {},
     });
     expect(res.status).toBe(404);

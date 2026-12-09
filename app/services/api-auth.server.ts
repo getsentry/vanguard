@@ -1,85 +1,64 @@
-import { createHash } from "node:crypto";
+import { createRemoteJWKSet, jwtVerify } from "jose";
 
 import type { PublicCurrentUser } from "~/models/user.server";
-import { getCurrentUserById, upsertUser } from "~/models/user.server";
+import { getCurrentUserById, upsertUserByEmail } from "~/models/user.server";
 
-// Checked with POST so the token stays out of URLs that request logging and
-// Sentry spans record.
-const TOKENINFO_URL = "https://oauth2.googleapis.com/tokeninfo";
+const MAX_TOKEN_SECONDS = 5 * 60;
 
-type TokenInfo = {
-  azp?: string;
-  aud?: string;
-  sub?: string;
-  email?: string;
-  email_verified?: string | boolean;
-  exp?: string | number;
-};
+// One key set per URL; jose caches the fetched keys and refetches on an
+// unknown `kid`.
+const keySets = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
 
-type CachedCheck = { userId: string; expiresAt: number };
-
-// Keyed by a SHA-256 hash of the token; raw tokens are never stored.
-const checkCache = new Map<string, CachedCheck>();
-
-/** Exported for tests only. */
-export function clearApiTokenCache() {
-  checkCache.clear();
+function keySet(url: string) {
+  let jwks = keySets.get(url);
+  if (!jwks) {
+    jwks = createRemoteJWKSet(new URL(url));
+    keySets.set(url, jwks);
+  }
+  return jwks;
 }
 
 function unauthorized(): Response {
   return Response.json({ error: "Unauthorized" }, { status: 401 });
 }
 
-function allowedClientIds(): string[] {
-  return (process.env.GOOGLE_API_CLIENT_IDS ?? "")
-    .split(",")
-    .map((id) => id.trim())
-    .filter(Boolean);
-}
+/** Return the email a valid Junior token asserts, or undefined. */
+async function verifiedEmail(token: string): Promise<string | undefined> {
+  const { JUNIOR_JWKS_URL, JUNIOR_ISSUER, BASE_URL, GOOGLE_HD } = process.env;
+  if (!JUNIOR_JWKS_URL || !JUNIOR_ISSUER || !BASE_URL || !GOOGLE_HD) return undefined;
 
-async function checkToken(token: string): Promise<CachedCheck | null> {
-  const clientIds = allowedClientIds();
-  const googleHd = process.env.GOOGLE_HD;
-  if (!clientIds.length || !googleHd) return null;
-
-  const res = await fetch(TOKENINFO_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ access_token: token }),
-  });
-  if (!res.ok) return null;
-  const info = (await res.json()) as TokenInfo;
-
-  const expiresAt = Number(info.exp) * 1000;
-  if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return null;
-  if (!clientIds.includes(info.azp ?? "") && !clientIds.includes(info.aud ?? "")) return null;
-  if (info.email_verified !== true && info.email_verified !== "true") return null;
-  if (!info.email || !info.sub || info.email.split("@")[1] !== googleHd) return null;
-
-  const user = await upsertUser({ email: info.email, externalId: info.sub });
-  return { userId: user.id, expiresAt };
+  try {
+    const { payload } = await jwtVerify(token, keySet(JUNIOR_JWKS_URL), {
+      algorithms: ["RS256"],
+      issuer: JUNIOR_ISSUER,
+      audience: BASE_URL,
+      maxTokenAge: MAX_TOKEN_SECONDS,
+      requiredClaims: ["exp", "iat", "sub"],
+    });
+    const { exp = 0, iat = 0, sub = "" } = payload;
+    if (exp - iat > MAX_TOKEN_SECONDS) return undefined;
+    const email = sub.toLowerCase();
+    const [local, domain, ...rest] = email.split("@");
+    if (!local || rest.length || domain !== GOOGLE_HD.toLowerCase()) return undefined;
+    return email;
+  } catch {
+    return undefined;
+  }
 }
 
 /**
- * Authenticates an API request with a Google access token sent as
- * `Authorization: Bearer <token>`. Only used by the read-only `/api/posts`
- * routes; session auth is unaffected. Throws a 401 response otherwise.
+ * Authenticates an API request with a short-lived RS256 JWT that Junior signs
+ * for the person it acts for, sent as `Authorization: Bearer <jwt>`. Only used
+ * by the read-only `/api/posts` routes; session auth is unaffected. Throws a
+ * 401 response otherwise.
  */
 export async function requireApiUser(request: Request): Promise<PublicCurrentUser> {
   const match = request.headers.get("Authorization")?.match(/^Bearer\s+(\S+)$/i);
-  if (!match) throw unauthorized();
-  const token = match[1];
-  const key = createHash("sha256").update(token).digest("hex");
+  const email = match ? await verifiedEmail(match[1]) : undefined;
+  if (!email) throw unauthorized();
 
-  let check = checkCache.get(key);
-  if (!check || check.expiresAt <= Date.now()) {
-    check = (await checkToken(token)) ?? undefined;
-    if (!check) throw unauthorized();
-    for (const [k, v] of checkCache) if (v.expiresAt <= Date.now()) checkCache.delete(k);
-    checkCache.set(key, check);
-  }
-
-  const user = await getCurrentUserById(check.userId);
+  const { id } = await upsertUserByEmail(email);
+  const user = await getCurrentUserById(id);
   if (!user) throw unauthorized();
   return user;
 }

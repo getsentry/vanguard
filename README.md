@@ -49,16 +49,16 @@ Ensure your OAuth client in the Google Cloud Console has every environment's cal
 - Local dev: `http://localhost:5173/auth/google/callback`
 - Production: `https://<your-domain>/auth/google/callback`
 
-#### API access with Google access tokens
+#### API access for Junior
 
-The read-only `GET /api/posts?q=&category=&cursor=` and `GET /api/posts/:postId` routes also accept a Google access token as `Authorization: Bearer <token>`, so API clients such as Junior can read posts as the person who linked their account. Vanguard checks each token with Google's `tokeninfo` endpoint and accepts it only if it is unexpired, its email is verified and in `GOOGLE_HD`, and it was issued to an allowlisted OAuth client:
+The read-only `GET /api/posts?q=&category=&cursor=` and `GET /api/posts/:postId` routes also accept a short-lived JWT that Junior signs for the person it acts for, sent as `Authorization: Bearer <jwt>`. Vanguard verifies it as RS256 against Junior's JWKS and accepts it only if its issuer is `JUNIOR_ISSUER`, its audience is `BASE_URL`, it was issued in the last 5 minutes and lives at most 5 minutes, and its subject is an email in `GOOGLE_HD`. Without `JUNIOR_JWKS_URL`, these routes return 401 for every token.
 
 ```sh
-# Comma-separated Google OAuth client IDs allowed to call the API
-GOOGLE_API_CLIENT_IDS=
+JUNIOR_JWKS_URL=https://junior-prod.sentry.dev/.well-known/vanguard-jwks.json
+JUNIOR_ISSUER=https://junior-prod.sentry.dev
 ```
 
-Each API client needs its own OAuth client, with the `openid email` scope. Only add client IDs you trust: the allowlist is what stops other apps' Google tokens from reading Vanguard.
+Junior's signing key can act as any employee in Vanguard. The API is read-only, so that grants nothing beyond what every employee can already read. If write routes are ever added, this trust model needs a Security review first.
 
 The first user to sign in on an empty database is automatically granted admin rights — this bootstraps the initial admin on a fresh install. Subsequent users sign in as regular users; promote them with `pnpm user make-admin <email>`.
 

@@ -147,6 +147,20 @@ export async function upsertUser({
   }
 }
 
+/**
+ * Find or create a user by email alone, for API callers that assert an email
+ * but carry no Google account ID. Never touches externalId or admin, so the
+ * user's next Google login links its account as usual.
+ */
+export async function upsertUserByEmail(email: User["email"]) {
+  const [user] = await db
+    .insert(users)
+    .values({ email })
+    .onConflictDoUpdate({ target: users.email, set: { email } })
+    .returning({ id: users.id });
+  return user;
+}
+
 export async function updateUser({
   id,
   actor,

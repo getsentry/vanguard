@@ -1,19 +1,17 @@
 // @ts-nocheck
 import * as Fixtures from "~/lib/test/fixtures";
-import { buildApiRequest, mockTokenInfo, stubApiAuthEnv } from "~/lib/test/google-token";
-import { clearApiTokenCache } from "~/services/api-auth.server";
+import { buildApiRequest, stubApiAuthEnv } from "~/lib/test/junior-token";
 import { loader } from "./api.posts.$postId";
 
-function getPost(postId: string, token?: string | null) {
+async function getPost(postId: string, token?: string | null) {
   return loader({
-    request: buildApiRequest(`http://localhost/api/posts/${postId}`, token),
+    request: await buildApiRequest(`http://localhost/api/posts/${postId}`, token),
     params: { postId },
   });
 }
 
 describe("GET /api/posts/$postId", () => {
   beforeEach(() => {
-    clearApiTokenCache();
     stubApiAuthEnv();
   });
 
@@ -28,7 +26,6 @@ describe("GET /api/posts/$postId", () => {
   });
 
   it("returns the post", async () => {
-    mockTokenInfo();
     const author = await Fixtures.User({ name: "Jane Author" });
     const post = await Fixtures.Post({ authorId: author.id });
 
@@ -48,7 +45,6 @@ describe("GET /api/posts/$postId", () => {
   });
 
   it("returns a draft by ID", async () => {
-    mockTokenInfo();
     const post = await Fixtures.Post({ published: false });
 
     const res = await getPost(post.id);
@@ -58,14 +54,12 @@ describe("GET /api/posts/$postId", () => {
   });
 
   it("returns 404 for a deleted post", async () => {
-    mockTokenInfo();
     const post = await Fixtures.Post({ deleted: true });
     expect((await getPost(post.id)).status).toBe(404);
   });
 
   it("returns 404 for a deleted post even to admins", async () => {
-    await Fixtures.User({ email: "alice@sentry.io", externalId: "google-sub-123", admin: true });
-    mockTokenInfo();
+    await Fixtures.User({ email: "alice@sentry.io", admin: true });
     const post = await Fixtures.Post({ deleted: true });
     expect((await getPost(post.id)).status).toBe(404);
   });
