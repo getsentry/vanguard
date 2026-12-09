@@ -134,13 +134,14 @@ export async function upsertUser({
       .returning();
     return user;
   } catch {
-    // handles a rare case where an externalId was not set for an existing email
+    // handles a rare case where an externalId was not set for an existing email,
+    // such as a user that the API created by email before their first login
     const [user] = await db
       .insert(users)
       .values({ email, externalId, admin })
       .onConflictDoUpdate({
         target: users.email,
-        set: { externalId },
+        set: admin ? { externalId, admin } : { externalId },
       })
       .returning();
     return user;
