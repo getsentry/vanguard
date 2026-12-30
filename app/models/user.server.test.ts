@@ -1,6 +1,12 @@
 import { db } from "~/db/client";
 import { users } from "~/db/schema";
-import { createUser, getUserList, updateUser, upsertUser } from "~/models/user.server";
+import {
+  createUser,
+  getUserList,
+  updateUser,
+  upsertUser,
+  upsertUserByEmail,
+} from "~/models/user.server";
 import * as Fixtures from "~/lib/test/fixtures";
 
 describe("getUserList", () => {
@@ -135,6 +141,17 @@ describe("upsertUser", () => {
       email: "first@example.com",
       externalId: "google-first",
     });
+    expect(user.admin).toBe(true);
+  });
+
+  it("promotes the first authenticated user even if the API created their row first", async () => {
+    await db.delete(users);
+    const { id } = await upsertUserByEmail("first@example.com");
+    const user = await upsertUser({
+      email: "first@example.com",
+      externalId: "google-first",
+    });
+    expect(user.id).toBe(id);
     expect(user.admin).toBe(true);
   });
 
